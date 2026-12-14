@@ -2,7 +2,7 @@
 
 How the plugin is built and *why* — the decisions that make it a **workspace** for the Market
 Opportunity Navigator rather than a "strategy machine". This page covers the repository layout, how
-skills and agents are discovered and wired together with the workflows, the capability-tiered market-research
+skills and agents are discovered and wired together with the run plans, the tiered market-research
 design, what is portable versus Claude-Code-only, and the human-in-the-loop stance that governs all of it.
 
 ## Single-plugin marketplace layout
@@ -14,13 +14,13 @@ sit at two levels:
   single plugin whose `source` is `./plugins/where-to-plai`. This is what `/plugin marketplace add
   Where-2-Play/where-to-plai` reads.
 - **Plugin — `plugins/where-to-plai/.claude-plugin/plugin.json`.** The plugin manifest: name
-  `where-to-plai`, version `1.1.0`, license `CC-BY-NC-SA-4.0`, © Sharon Tal & Marc Gruber.
+  `where-to-plai`, version `1.1.1`, license `CC-BY-NC-SA-4.0`, © Sharon Tal & Marc Gruber.
 
 The important structural choice is that the plugin lives in the **`plugins/where-to-plai/` subfolder, not
 at the repo root**. Only that subfolder is the plugin `source`, so **only it enters the install cache**
 when a user installs. Everything that supports the project but should not travel with the installed
 plugin — `docs/`, the repo-root license files, and community/contribution files — stays **outside the
-installable footprint**. Users get the skills (with the workflow blueprints), agents, templates and worked examples; they do
+installable footprint**. Users get the skills (with the run plans), agents, templates and worked examples; they do
 not get the documentation tree or repo scaffolding bloating their plugin cache.
 
 ```
@@ -32,7 +32,7 @@ where-to-plai/                   (repo root — github.com/Where-2-Play/where-to
     └── where-to-plai/           ← the installable plugin (this subfolder is the cache)
         ├── .claude-plugin/plugin.json
         ├── README.md · CHANGELOG.md · LICENSE · NOTICE.md · PRIVACY.md
-        ├── skills/              8 skills (3 with a workflow blueprint in references/)
+        ├── skills/              8 skills (3 with a run plan in references/)
         ├── agents/              9 agents
         └── assets/templates/    worksheet templates + workspace CLAUDE.md scaffolded into a project
 ```
@@ -58,58 +58,54 @@ auto-discovery** from their directories:
   (`opportunity-discovery`, `market-research`, `score-examiner`, and the experimental `persona-optimist`, `persona-skeptic`)
   and 4 experimental advisory-board `advisor-*` agents.
 
-The plugin ships **no workflow scripts**: the three workflows come as Markdown blueprints inside their
-skills (`references/workflow-blueprint.md`); see [workflows.md](workflows.md) for why.
+The plugin ships **no scripts** and does not have Claude write or run any: the three multi-step runs come
+as Markdown run plans inside their skills (`references/run-plan.md`); see [run-plans.md](run-plans.md) for why.
 
-## Component wiring: skills call agents and workflows
+## Component wiring: skills call agents and follow run plans
 
 Skills are the orchestration layer. They read and write the `where-to-play/` workspace files and, when a
-step needs heavier lifting, delegate to agents or workflows:
+step needs heavier lifting, delegate to agents:
 
-- **Skill → agent.** A skill spawns a bundled subagent via the Agent tool, e.g. the `market-research` skill
-  (Tier 1) calls `Agent({ subagent_type: "where-to-plai:market-research", … })`, and the working WS1/WS2
+- **Skill → agent.** A skill starts a bundled agent as a subagent, e.g. the `market-research` skill
+  (Tier 1) starts `where-to-plai:market-research`, and the working WS1/WS2
   agents (`opportunity-discovery`, `score-examiner`, `persona-*`) run in isolated context and hand back a
   distilled result. See [agents.md](agents.md).
-- **Skill → workflow.** The `market-research` (Tier 3), `advisory-board` and `customer-discovery` skills
-  each read their `references/workflow-blueprint.md`, write the workflow script from it, and run it inline
-  with `Workflow({ script: … })`. The blueprint fixes the phases, agents, prompts and output schemas.
+- **Skill → run plan.** The `market-research` (Tier 3), `advisory-board` and `customer-discovery` skills
+  each read their `references/run-plan.md` and carry out its steps: some by Claude in the session, the
+  others by subagents started in parallel. The plan fixes the steps, prompts and the shape of each answer.
 
-## The capability-tiered market-research design
+## The tiered market-research design
 
-Market research is the clearest illustration of the plugin's portability strategy. The `market-research`
-skill picks its engine by a **single capability check — is the `Workflow` tool present on this surface?** —
-not by guessing the surface and not by stakes:
+The `market-research` skill picks its tier by the **factor** being researched:
 
-1. **Tier 1 — bundled subagent (the fallback).** Spawned via the Agent tool when `Workflow` is **absent**.
-   **Portable** — it runs on any Agent Skills surface. This is the fallback, not the everywhere default.
-2. **Tier 2 — built-in `deep-research` workflow.** Broad, adversarially-verified web research
-   (scope → parallel search → fetch → multi-vote verify → cited synthesis). **Claude Code only.** The
-   default for broad/open questions and for the non-quantitative factors.
-3. **Tier 3 — the WtP research workflow, written from the skill's blueprint.** Factor-tuned; scopes into
+1. **Tier 1 — bundled subagent.** The `market-research` agent, started as a subagent. For a single focused
+   question, and the fallback for Tier 2. **Portable** — it runs on any surface with subagents.
+2. **Tier 2 — built-in deep research.** The broad, verified web research the surface itself offers
+   (scope → parallel search → fetch → verify → cited synthesis); Claude Code has one. The
+   default for broad/open questions and for the non-quantitative factors. Where a surface has none, the
+   skill uses Tier 1.
+3. **Tier 3 — the WtP research run, carried out from the skill's run plan.** Factor-tuned; scopes into
    falsifiable sub-questions, then checks **every number** through its own three-lens panel (source / recency /
-   scope) plus a completeness critic. **Claude Code only.** Applies to
+   scope) plus a completeness critic. Applies to
    exactly the two quantitative factors — **Market volume** and **Economic viability**.
 
-When `Workflow` is available (Claude Code), the skill defaults to Tier 3 for the two quantitative factors and
-Tier 2 for everything else; the `--wtp` / `--deep` flags let the team override explicitly. When `Workflow` is
-**absent**, the skill **falls back to Tier 1 automatically** — and the `--wtp` / `--deep` flags degrade to
-Tier 1 too, and the skill tells the team in one plain sentence, without tool names. Whatever the tier, the
+The `--wtp` / `--deep` flags let the team override the default explicitly. Whatever the tier, the
 output is the same shape: findings with their sources and a 🔴/🟠/🟢 evidence colour per claim, plus an
-open-questions list; the factor-level confidence colour stays the team's call. **The plugin never hard-depends on a Claude-Code-only feature.** The
-`advisory-board` and `customer-discovery` skills apply the same detect-and-degrade pattern: use the workflow
-when present, otherwise spawn subagents directly (customer discovery can also role-play the interviews in-skill).
+open-questions list; the factor-level confidence colour stays the team's call. **The plugin never hard-depends
+on one surface.** Where subagents are missing, the three skills go through the same steps themselves, one
+after another, and tell the team so in one plain sentence, without tool names.
 
 ## Portability: what runs where
 
-| Component | Runs on any Agent Skills surface | Claude-Code-only |
+| Component | Runs on any Agent Skills surface | Needs more |
 |---|---|---|
 | Skills (8) | ✅ | |
 | Agents (9) | ✅ | |
-| Workflows (3, written from blueprints) | | ✅ (need the `Workflow` tool) |
-| `deep-research` tier | | ✅ |
+| Run plans (3) | ✅ step by step | parallel, independent runs need subagents |
+| Built-in deep research (Tier 2) | | ✅ a surface that offers it (Claude Code does) |
 
 **Skills and agents are portable** — they are plain Markdown and run wherever the Agent Skills spec is
-supported. **Only the three workflows and the `deep-research` tier are Claude-Code-only**,
+supported. **Only the parallel subagent runs and the built-in deep research depend on the surface**,
 and every skill that uses them degrades gracefully where they are absent.
 
 ## Human-in-the-loop: the governing stance
@@ -139,6 +135,6 @@ cornerstone questions and gathers evidence; **the team makes every real decision
 
 ## See also
 
-- [workflows.md](workflows.md) — the three workflows (shipped as blueprints) and the capability-tiered research engine
+- [run-plans.md](run-plans.md) — the three run plans and the tiered research design
 - [skills.md](skills.md) — the eight skills and how they orchestrate a session
 - [agents.md](agents.md) — the working agents and the experimental advisory board

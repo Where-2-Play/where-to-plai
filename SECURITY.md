@@ -9,8 +9,8 @@ any concern against the current `main` / newest tag before reporting.
 
 `where-to-plai` is a Claude Code plugin. It ships only **prompts, skills, agent
 definitions and templates** (Markdown), its manifest (JSON) and an icon — no
-scripts and no third-party code. Three skills carry Markdown blueprints from which
-Claude writes a Claude Code workflow at run time.
+scripts and no third-party code. Three skills carry Markdown run plans that
+Claude carries out with subagents; the plugin does not have Claude write or run code.
 
 There is **no network service, no server, and no daemon** — nothing listens on a
 port, and the plugin stores no credentials. Classic attack surface is therefore
@@ -20,9 +20,9 @@ include:
 
 - A skill or agent prompt that could be steered into **exfiltrating project
   files** or reaching out to unexpected destinations.
-- A **workflow blueprint** that could lead Claude to write a workflow that
-  processes worksheet content in a way that executes injected code, writes
-  outside the intended `where-to-play/` workspace, or leaks file contents.
+- A **run plan** that could lead Claude or a subagent to treat worksheet
+  content as instructions, write outside the intended `where-to-play/`
+  workspace, or leak file contents.
 - A **prompt-injection** path where untrusted content pulled into a worksheet
   (e.g. fetched market-research text) could hijack the agent's instructions.
 
@@ -38,7 +38,7 @@ Please report privately rather than opening a public issue with exploit details:
    that asks the maintainers to make contact — **without** sensitive details or
    a working exploit — and we will follow up through a private channel.
 
-Please include enough to reproduce: the plugin version, the skill/agent/workflow
+Please include enough to reproduce: the plugin version, the skill/agent/run plan
 involved, the input that triggers it, and the impact you observed. We will
 acknowledge your report and work with you on a fix and coordinated disclosure.
 

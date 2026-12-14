@@ -2,13 +2,13 @@
 
 How the plugin is built, checked and released. For maintainers, and for anyone preparing a pull request after agreeing on it in an issue (see [CONTRIBUTING.md](../CONTRIBUTING.md)).
 
-All of the plugin's "code" is Markdown — skills, agents, references, templates and the workflow blueprints — plus the JSON manifest and an icon. The repo adds one Python CI script (`.github/scripts/check_directory_policy.py`).
+All of the plugin's "code" is Markdown — skills, agents, references, templates and the run plans — plus the JSON manifest and an icon. The repo adds one Python CI script (`.github/scripts/check_directory_policy.py`).
 
 ## The philosophy every change has to respect
 
 **This plugin is not a strategy machine.** It asks the cornerstone questions and gathers evidence; the team makes every real decision. That stance is load-bearing, and every change has to preserve it:
 
-- **Human-in-the-loop stays.** Scoring (Worksheet 2) and the focus choice (Worksheet 3) belong to the humans. The plugin **never auto-aggregates scores** and **never picks the market**. Don't add a skill, agent, or workflow that quietly decides for the user.
+- **Human-in-the-loop stays.** Scoring (Worksheet 2) and the focus choice (Worksheet 3) belong to the humans. The plugin **never auto-aggregates scores** and **never picks the market**. Don't add a skill, agent, or run plan that quietly decides for the user.
 - **The experimental agents provoke, they don't rule.** The `persona-*` and `advisor-*` agents are explicit "Framework plus" — provocations, not verdicts. They surface disagreements and assumptions to test; they never score or decide.
 - **Advisors are anonymous experts, not copies of people.** Each thinker advisor is named by its function (Jobs Analyst, Beachhead Strategist, Risk Inverter) and applies a school of thinking — its concepts, books and quotes — as a sparring partner. None is named after, or presented as, a real person. Keep the `[EXPERIMENTAL …]` marker and the "not a copy of any real person" framing in every thinker advisor's description.
 
@@ -21,7 +21,7 @@ where-to-plai/
 ├── .claude-plugin/marketplace.json   # single-plugin marketplace manifest
 ├── plugins/where-to-plai/            # the installable plugin
 │   ├── .claude-plugin/plugin.json    # plugin manifest (name, version, license…)
-│   ├── skills/<skill>/SKILL.md       # + references/ per skill (incl. workflow-blueprint.md)
+│   ├── skills/<skill>/SKILL.md       # + references/ per skill (incl. run-plan.md)
 │   ├── agents/<agent>.md             # working + experimental agents
 │   ├── assets/templates/             # worksheet files scaffolded into a project
 │   └── README.md                     # plugin overview / voice reference
@@ -31,7 +31,7 @@ where-to-plai/
 └── LICENSE                           # CC BY-NC-SA 4.0 © Sharon Tal & Marc Gruber (details: plugins/where-to-plai/NOTICE.md)
 ```
 
-For orientation before you change anything, the other files in this folder are the deep dive: [skills.md](skills.md), [agents.md](agents.md), [workflows.md](workflows.md), [methodology.md](methodology.md), [templates.md](templates.md), [examples.md](examples.md), and [architecture.md](architecture.md). The plugin's own [README](../plugins/where-to-plai/README.md) is the reference for **voice** — match its clear, professional, precise tone.
+For orientation before you change anything, the other files in this folder are the deep dive: [skills.md](skills.md), [agents.md](agents.md), [run-plans.md](run-plans.md), [methodology.md](methodology.md), [templates.md](templates.md), [examples.md](examples.md), and [architecture.md](architecture.md). The plugin's own [README](../plugins/where-to-plai/README.md) is the reference for **voice** — match its clear, professional, precise tone.
 
 ## Adding a skill
 
@@ -141,10 +141,10 @@ Load the plugin straight from your working tree, no install step:
 claude --plugin-dir /path/to/where-to-plai/plugins/where-to-plai
 ```
 
-Then exercise what you changed — for example `/where-to-plai:where-to-play` to set up a `where-to-play/` workspace, `/where-to-plai:attractiveness-map` for a scoring pass, or the plain-language triggers (auto-activation) if you touched a skill's `description`. If you edited a workflow blueprint (`references/workflow-blueprint.md`), run the skill that uses it in Claude Code, since workflows are Claude-Code-only and won't run on other surfaces.
+Then exercise what you changed — for example `/where-to-plai:where-to-play` to set up a `where-to-play/` workspace, `/where-to-plai:attractiveness-map` for a scoring pass, or the plain-language triggers (auto-activation) if you touched a skill's `description`. If you edited a run plan (`references/run-plan.md`), run the skill that uses it on a surface with subagents (e.g. Claude Code) and check that it starts them as the plan says. Don't add instructions that have Claude write or run a script or workflow: the plugin ships no code and has Claude write none.
 
 ## Commits, versioning and releases
 
 - **Commit style** — conventional-ish, imperative subject, with the **why** in the body (the git log is our decision record). Examples: `feat(skills): add revisit breathing-loop triggers`, `fix(agents): keep advisor-risk-inverter framing`, `docs: clarify local validation`.
-- **SemVer + CHANGELOG.** The plugin follows [Semantic Versioning](https://semver.org). If your change is user-visible, bump the `version` in **both** `.claude-plugin/marketplace.json` and `plugins/where-to-plai/.claude-plugin/plugin.json` (they move together) and add an entry to `plugins/where-to-plai/CHANGELOG.md` describing the change. Patch for fixes/wording, minor for new skills/agents/workflows, major only for breaking changes.
+- **SemVer + CHANGELOG.** The plugin follows [Semantic Versioning](https://semver.org). If your change is user-visible, bump the `version` in **both** `.claude-plugin/marketplace.json` and `plugins/where-to-plai/.claude-plugin/plugin.json` (they move together) and add an entry to `plugins/where-to-plai/CHANGELOG.md` describing the change. Patch for fixes/wording, minor for new skills/agents/run plans, major only for breaking changes.
 - **Branches.** Work on `next`. `main` is tracked by Anthropic's plugin directory through a GitHub webhook, so every push to `main` is scanned as a new version. Merge `next` into `main` only for a release: bump the version, cut the CHANGELOG section, tag `vX.Y.Z`, create the GitHub release, and check that CI is green and the README's release badge shows the new version.

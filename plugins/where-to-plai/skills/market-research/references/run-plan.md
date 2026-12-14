@@ -1,6 +1,6 @@
-# Market research (Tier 3) — workflow blueprint
+# Market research (Tier 3) — run plan
 
-The specification Claude follows when it writes the WtP market-research workflow at run time (Tier 3 in `SKILL.md`). It fixes **what** the workflow does: phases, agents, prompts, output shapes and rules. Write the script yourself from this page; keep the phases, agents, prompts and schemas as given here, and don't add phases, agents or steps of your own.
+The fixed set-up of the WtP research run (Tier 3 in `SKILL.md`): five steps, who does each, the prompts and the shape of each answer. Keep the steps, prompts, lenses and shapes as given here, and don't add steps of your own.
 
 ## Inputs
 
@@ -20,58 +20,61 @@ The specification Claude follows when it writes the WtP market-research workflow
 > Distinguish a sourced fact from an inference. Never launder an estimate into a fact.
 > Confidence scale per claim: "green" = significant, cross-checked; "orange" = some/weak; "red" = none (assumption).
 
-## Phases
+## Steps
 
-Workflow name `wtp-market-research`, five phases: **Scope**, **Search**, **Verify**, **Synthesize**, **Critique**. With 5 sub-questions and 12 verified claims that is up to 44 agents. That size is intended: the per-claim checks are what this tier is for, and the team asked for it by asking for this research.
+Five steps: **Scope**, **Search**, **Verify**, **Synthesize**, **Critique**. With 5 sub-questions and 12 verified figures that is up to 42 subagents. That size is intended: the per-figure checks are what this tier is for, and the team asked for it by asking for this research.
 
-### 1. Scope — one agent, low effort, schema `SCOPE`
+Which subagent: **Search** uses the plugin's `where-to-plai:market-research` agent. **Verify** and **Critique** use a general-purpose subagent that can search the web; where the surface offers only this plugin's agents, use `where-to-plai:market-research` for them too.
 
-> Research question: *‹question›*
-> Decompose this into 2–5 FALSIFIABLE market sub-questions whose answers would let the team score the factor. Prefer sub-questions that map to the factor's guiding questions (e.g. for Market volume: current size in units AND money, growth rate, TAM/SAM/SOM). Where the factor involves sizing, include BOTH a top-down sub-question (analyst/industry reports) AND a bottom-up one (customer counts × spend), so the estimates can be triangulated. For each, state what evidence would answer it.
+### 1. Scope — you, shape `SCOPE`
 
-### 2. Search — one agent per sub-question, all in parallel, schema `FINDINGS`
+Decompose the research question into 2–5 FALSIFIABLE market sub-questions whose answers would let the team score the factor. Prefer sub-questions that map to the factor's guiding questions (e.g. for Market volume: current size in units AND money, growth rate, TAM/SAM/SOM). Where the factor involves sizing, include BOTH a top-down sub-question (analyst/industry reports) AND a bottom-up one (customer counts × spend), so the estimates can be triangulated. For each, state what evidence would answer it.
+
+### 2. Search — one subagent per sub-question, all in parallel, shape `FINDINGS`
 
 > Sub-question (id *‹id›*): *‹question›*
 > Evidence that would answer it: *‹evidence›*
 > Search the web breadth-first, then fetch the most credible, recent, PRIMARY sources. Record the date of every figure. For any number, prefer figures you can corroborate across independent sources. Return findings with sources and a confidence flag each, plus what remains unknown. Mark is_quantitative=true for numeric claims.
+> Answer in this shape: *‹the `FINDINGS` shape›*
 
 Then collect all findings. Take the quantitative ones, drop duplicates (same claim text, ignoring case and surrounding spaces), and keep at most **12** for verification; say so if more were found.
 
-### 3. Verify — a three-lens panel per claim, all in parallel, medium effort, schema `VERDICT`
+### 3. Verify — a three-lens panel per figure, in parallel, shape `VERDICT`
 
-A market figure can be wrong in three different ways, so each claim gets three **different** lenses, not three identical checkers. Run one agent per claim and lens (up to 12 × 3), all in parallel, so every figure gets a focused check of its own. Prompt:
+A market figure can be wrong in three different ways, so each figure gets three **different** lenses, not three identical checkers. Start one subagent per figure and lens (up to 12 × 3), in parallel — in batches if the surface limits how many run at once — so every figure gets a focused check of its own. **One figure per subagent, never one subagent per lens for all figures:** a checker that gets a whole list looks up a few figures and rejects the rest by default, and those figures are then downgraded without having been checked. Do not shrink this step to save time or cost. If there are too many figures, verify fewer of them (the most decision-relevant first) and say which ones were left unchecked. Prompt:
 
 > Quantitative claim under scrutiny: "*‹claim›*" (value: *‹value or n/a›*)
 > Cited sources: *‹sources, or none›*
 > Original research question: *‹question›*
 > Examine this figure through ONE lens only — *‹lens›*
 > Return trustworthy=true only if the figure holds up on YOUR lens; default to false when in doubt. If sources disagree, report the range.
+> Answer in this shape and nothing else: *‹the `VERDICT` shape›*
 
 The three lenses:
 - **source** — SOURCE credibility: is this figure traceable to a credible, primary, independent source — not a content farm or a circular re-citation? Search to confirm. Untrustworthy if no credible independent source exists.
 - **recency** — RECENCY / validity: how old is this figure and is it still valid today? Note its date. Untrustworthy if stale, or undated and likely outdated.
 - **scope** — SCOPE match: does the figure measure the SAME thing the question asks — same segment, geography and definition (e.g. TAM vs SAM, global vs regional, units vs revenue)? Untrustworthy if it silently measures something else.
 
-**Majority rule**, per claim, over the lenses that returned a verdict: if fewer than half rated it trustworthy (fewer than 2 of 3), lower its confidence one step (green → orange, orange → red) and attach the concerns of the lenses that rejected it. Attach the first range any lens reported.
+**Majority rule**, per figure, over the lenses that returned a verdict: if fewer than half rated it trustworthy (fewer than 2 of 3), lower its confidence one step (green → orange, orange → red) and attach the concerns of the lenses that rejected it. Attach the first range any lens reported.
 
-### 4. Synthesize — one agent, high effort, schema `SYNTH`
+### 4. Synthesize — you, shape `SYNTH`
 
-> Research question: *‹question›*
-> Here are the gathered findings (with post-verification confidence) as JSON: *‹all findings›*
-> Open questions surfaced during search: *‹all still_unknown items›*
-> Merge semantic duplicates, drop anything unsupported and unsourced, and produce a DISTILLED summary (~1–2k tokens): a one-line headline state-of-evidence (NO score), the consolidated findings each with confidence flag + sources (+ range where sources disagreed), and a prioritised "open questions / to validate" list (these become learning-journey items). Do NOT assign a factor score.
+From all findings (with their confidence after verification) and the open questions the searches surfaced: merge semantic duplicates, drop anything unsupported and unsourced, and produce a DISTILLED summary (~1–2k tokens): a one-line headline state-of-evidence (NO score), the consolidated findings each with confidence flag + sources (+ range where sources disagreed), and a prioritised "open questions / to validate" list (these become learning-journey items). Do NOT assign a factor score.
 
-### 5. Critique — one agent, medium effort, schema `CRITIC`
+### 5. Critique — one fresh subagent, shape `CRITIC`
+
+A subagent that has not seen the searches reads the summary with fresh eyes. Prompt:
 
 > Research question: *‹question›*
 > Here is the research summary produced so far: *‹synthesis›*
 > Act as a completeness critic. What is MISSING? Consider: a sub-question never answered; a number resting on a single source; an angle not searched (regulation, substitutes, a key geography or segment); a claim still unverified. Return a short list of concrete gaps the team should close (they become extra open questions). Do not re-answer them — just name them.
+> Answer in this shape: *‹the `CRITIC` shape›*
 
-## Return value
+## What the team gets
 
-`opportunity`, `factor`, `question`, the synthesis fields (headline, findings, open questions), with the critic's gaps appended to the open questions and also returned as `completeness_gaps`, and `verified_numbers`: for each verified claim, the claim, how many lenses trusted it out of how many answered, its final confidence and range.
+The headline, the findings and the open questions, with the critic's gaps added to the open questions, and for each verified figure: the claim, how many lenses trusted it out of how many answered, its final confidence and range.
 
-## Schemas
+## Answer shapes
 
 `SCOPE`:
 

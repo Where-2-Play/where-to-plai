@@ -62,9 +62,9 @@ is inferred or unknown*, with an evidence colour per finding (🟢 cross-checked
 confidence colour (the team sets both); never launders an estimate into a fact, and never
 reports synthetic-persona output as research.
 
-> The `market-research` *skill* uses this agent as its portable fallback (Tier 1). Where the
-> `Workflow` tool exists, it runs Claude Code's built-in `deep-research` workflow, or the WtP research
-> workflow (written from the skill's blueprint) for Market volume and Economic viability. See [workflows.md](workflows.md).
+> The `market-research` *skill* uses this agent for single focused questions (Tier 1) and as the
+> search subagent of its WtP research run for Market volume and Economic viability (Tier 3). For broad
+> questions it uses the surface's built-in deep research (Tier 2). See [run-plans.md](run-plans.md).
 
 ### `score-examiner`
 
@@ -135,9 +135,9 @@ Marc." Read these voices as provocations to sharpen thinking, not as verdicts or
 endorsement.
 
 **How the board is convened.** Use the [`advisory-board` skill](skills.md) (or the
-`/where-to-plai:advisory-board` command). On Claude Code it runs the
-[board workflow](workflows.md), written from the skill's blueprint: an intake agent digests the worksheets, each
-board member reviews through its lens in parallel, and a synthesis surfaces agreements,
+`/where-to-plai:advisory-board` command). It follows the
+[board run plan](run-plans.md): Claude digests the worksheets, each
+board member reviews through its lens in parallel as a subagent, and a synthesis surfaces agreements,
 disagreements, and the assumptions to test. **The board provokes — it never scores or picks
 a market.**
 
@@ -168,5 +168,5 @@ mode when generating options (Worksheet 1) and its `focus` mode when narrowing
 ## See also
 
 - [skills.md](skills.md) — the skills that spawn these agents and gate each worksheet step.
-- [workflows.md](workflows.md) — the three Claude Code workflows (market research, customer
-  discovery, advisory board), shipped as blueprints, that orchestrate agents into multi-step passes.
+- [run-plans.md](run-plans.md) — the three run plans (market research, customer
+  discovery, advisory board) that orchestrate agents into multi-step passes.

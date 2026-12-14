@@ -71,34 +71,34 @@ Type these in plain language; the matching skill starts on its own.
 - **Advisory board (4 advisor agents, experimental "Framework plus")** — three anonymous expert lenses named by their function, each applying an established school of thinking (Jobs Analyst, Beachhead Strategist, Risk Inverter), plus a **Tal & Gruber** duo (with diverge/focus lenses). Convened by the `advisory-board` skill: a board of five, each labelled by its lens — Tal & Gruber (method fidelity), Score Examiner (evidence check), Jobs Analyst (jobs to be done / disruption), Beachhead Strategist (beachhead / whole product), Risk Inverter (inversion / risk).
 - **Templates** — the worksheet files scaffolded into your project workspace, plus the workspace `CLAUDE.md`.
 - **Worked examples** — Augury (WS2), Inergio (full navigator), Ceal (WS1), bundled as few-shot references.
-- **Three workflow blueprints** — for WtP-tuned deep research (`market-research`), the advisory board (intake → parallel review → synthesis) and synthetic, skeptical customer interviews (→ draft Factor-1 score). Each is a Markdown specification in the skill's `references/workflow-blueprint.md`; in Claude Code, Claude writes the workflow from it and runs it. Elsewhere the skills fall back gracefully to subagents.
+- **Three run plans** — for WtP-tuned deep research (`market-research`), the advisory board (digest → parallel review → synthesis) and synthetic, skeptical customer interviews (→ draft Factor-1 score). Each is a Markdown specification in the skill's `references/run-plan.md`: it fixes the steps, the prompts and the shape of each answer, and Claude carries it out with subagents.
 
 ### Market research: three tiers
 
-The `market-research` skill picks an engine by **capability** — is the `Workflow` tool present on this surface?
+The `market-research` skill picks a tier by the **factor** being researched:
 
-1. **Bundled subagent** — the **fallback** when `Workflow` is absent; **portable**, works on any Agent Skills surface.
-2. **Built-in `deep-research` workflow** — broad, adversarially-verified web research (**Claude Code only**).
-3. **WtP research workflow** — factor-tuned, checks every number through three lenses (source, recency, scope) (**Claude Code only**; Claude writes it from the skill's blueprint).
+1. **Bundled subagent** — one focused question, answered by the plugin's `market-research` agent; also the fallback for tier 2.
+2. **Built-in deep research** — broad, verified web research with the deep research that Claude Code itself offers. Where a surface has none, the skill uses tier 1.
+3. **WtP research run** — for Market volume and Economic viability: the factor is split into sub-questions, and every number is checked through three lenses (source, recency, scope), each by a subagent of its own.
 
-Tiers 2–3 use the Claude Code `Workflow` tool. On other surfaces the skill **falls back to Tier 1** and says so in one plain sentence — the plugin never hard-depends on a Claude-Code-only feature. Every tier returns findings with their sources, shown by default; the factor's confidence colour stays the team's call.
+Every tier returns findings with their sources, shown by default; the factor's confidence colour stays the team's call.
 
 ## Requirements
 
-- **Claude Code** for the full experience (the `/where-to-plai:*` commands and the workflows).
-- The **skills and agents are portable** — they run on any Agent Skills surface. Only the three workflows and the `deep-research` tier are Claude-Code-only, and the plugin degrades gracefully where they are absent.
+- **Claude Code** for the full experience (the `/where-to-plai:*` commands, subagents that run in parallel and the built-in deep research).
+- The **skills and agents are portable** — they run on any Agent Skills surface. Where a surface has no subagents or no built-in deep research, the skills do the same steps themselves, one after another, and say so in one sentence.
 
 ## What the plugin runs, reads and writes
 
 **Runs**
 
 - **Skills and agents** are Markdown instructions that Claude follows in your session. The plugin contains only Markdown, JSON and one image; it has no scripts, hooks, MCP servers or install steps, and nothing runs in the background.
-- **Three Claude Code workflows** orchestrate Claude agents for market research, the advisory board and synthetic customer interviews. The plugin ships no scripts for them, only Markdown blueprints; when a skill needs one, Claude writes the workflow from the blueprint and runs it in Claude Code. The skill writes the results into the workspace.
-- For broad market questions, the `market-research` skill can call Claude Code's built-in `deep-research` workflow. That workflow is part of Claude Code, not of this plugin.
+- **Subagents.** For market research, the advisory board and synthetic customer interviews, Claude starts subagents: the plugin's own agents and Claude's general-purpose subagent. It follows the Markdown run plan in the skill (`references/run-plan.md`). The plugin ships no scripts for this and does not have Claude write or run any. The skill writes the results into the workspace.
+- For broad market questions, the `market-research` skill can use the deep research that Claude Code offers. That is part of Claude Code, not of this plugin.
 
 **Fetches**
 
-- Web research goes only through Claude's own `WebSearch` and `WebFetch` tools, under your Claude Code permissions. This happens in the `market-research` skill, agent and workflow, in the `customer-discovery` skill and workflow (to ground its personas), and in the `opportunity-discovery` agent (an optional search for adjacent industries). The search queries are built from the opportunity and factor you are researching.
+- Web research goes only through Claude's own `WebSearch` and `WebFetch` tools, under your Claude Code permissions. This happens in the `market-research` skill and agent, in the `customer-discovery` skill (to ground its personas), and in the `opportunity-discovery` agent (an optional search for adjacent industries). The search queries are built from the opportunity and factor you are researching.
 
 **Reads**
 
@@ -119,18 +119,18 @@ The plugin collects no user data.
 
 ## Troubleshooting
 
-- **No deep research, advisory-board or interview workflow runs.** These workflows need Claude Code. On other surfaces the skills fall back to subagents or run the steps themselves, and tell you so in one sentence.
+- **The advisory board, the interviews or the research run step by step instead of in parallel.** Parallel subagents and the built-in deep research need Claude Code. On other surfaces the skills run the steps themselves, and tell you so in one sentence.
 - **Web research finds nothing.** Research uses Claude's `WebSearch` and `WebFetch` tools. Check that they are allowed in your Claude Code permissions.
 - **Update or reinstall the plugin.** Run `claude plugin marketplace update where-to-plai`, then `claude plugin update where-to-plai@where-to-plai`, and restart Claude Code. To reinstall, run `claude plugin uninstall where-to-plai@where-to-plai`, then install it again as shown under Installation.
 - **Report a problem** on the repository's [issue tracker](https://github.com/Where-2-Play/where-to-plai/issues). For security issues, follow `SECURITY.md` in the repository root instead.
 
 ## Status
 
-This is **version 1.1.0**. The `persona-*` agents (an optimist and a skeptic who debate an opportunity) and the `advisor-*` agents (four of the five advisory-board members; the fifth is the Score Examiner) are explicitly experimental "Framework plus": provocations, not verdicts. The thinker advisors are anonymous experts named by their function; none is presented as a real person.
+This is **version 1.1.1**. The `persona-*` agents (an optimist and a skeptic who debate an opportunity) and the `advisor-*` agents (four of the five advisory-board members; the fifth is the Score Examiner) are explicitly experimental "Framework plus": provocations, not verdicts. The thinker advisors are anonymous experts named by their function; none is presented as a real person.
 
 > **Temporarily removed.** Anthropic's plugin directory currently doesn't accept two parts of earlier versions from community plugins, so we took them out while we work on bringing them back:
 > - **Worksheet view** — rendered the filled worksheets as web pages in the look of the Where-to-Play web app. It needs a Python renderer, templates, styles and fonts, which the directory doesn't accept.
-> - **Pre-built workflow scripts** — ran market research, the advisory board and the synthetic customer interviews as multi-agent workflows. These three functions remain: each skill now carries its workflow as a Markdown blueprint, and Claude writes and runs the workflow from it.
+> - **Pre-built workflow scripts** — ran market research, the advisory board and the synthetic customer interviews as multi-agent workflows. These three functions remain: each skill now carries the same steps as a Markdown run plan, and Claude carries them out with subagents.
 
 ## Feedback
 

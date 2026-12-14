@@ -176,9 +176,9 @@ Worksheet 2 is where evidence matters most, so the skill offers several helpers 
 - **`market-research`** — when a factor rests on missing market facts (market volume, competition,
   TAM/SAM/SOM, economic viability), invoke it for **cited evidence that flags its own uncertainty**
   rather than bluffing. Each claim carries its source and an evidence colour; the factor-level
-  confidence colour stays your team's call. It picks a research engine by capability; on Claude Code it can run the
-  factor-tuned WtP research workflow, written from the skill's blueprint, that checks every number through three lenses (source, recency, scope match).
-  See [workflows.md](workflows.md) for the three research tiers.
+  confidence colour stays your team's call. It picks a research tier by the factor; for Market volume and Economic viability it runs the
+  factor-tuned WtP research run, which checks every number through three lenses (source, recency, scope match).
+  See [run-plans.md](run-plans.md) for the three research tiers.
 - **`customer-discovery`** — for **Factor 1 (Compelling reason to buy)**, which is judged through the
   customer's eyes rather than by desk research. It derives diverse, skeptical, web-grounded personas
   (buyers vs. users, incumbents-loyalists, laggards — not just eager early adopters), role-plays an
@@ -296,4 +296,4 @@ Because the worksheets are just files, they diff, branch, and merge like any oth
 
 ## See also
 
-- [skills.md](skills.md) · [workflows.md](workflows.md) · [methodology.md](methodology.md)
+- [skills.md](skills.md) · [run-plans.md](run-plans.md) · [methodology.md](methodology.md)

@@ -40,15 +40,15 @@ The engine returns a **distilled, source-cited summary (~1–2k tokens)**: key f
 
 ## Choosing a research tier
 
-| Tier | Engine | When | Portable? |
-|---|---|---|---|
-| 1 | bundled `market-research` **subagent** (Agent tool) | fallback when `Workflow` is absent; any surface | ✅ yes |
-| 2 | built-in `deep-research` **workflow** (`Workflow({name})`) | default for every factor except Market volume / Economic viability, and for broad, open questions; adversarially verified, not WtP-tuned | ❌ Claude Code only |
-| 3 | WtP research **workflow**, written from `references/workflow-blueprint.md` (`Workflow({script})`) | default for *Market volume* and *Economic viability*: factor scoped into sub-questions, every number cross-checked by a 3-lens adversarial panel (source / recency / scope), plus a completeness critic | ❌ Claude Code only |
+| Tier | Engine | When |
+|---|---|---|
+| 1 | bundled `market-research` **subagent** | a single focused question; fallback for Tier 2 |
+| 2 | the surface's **built-in deep research** (Claude Code has one) | default for every factor except Market volume / Economic viability, and for broad, open questions; verified, not WtP-tuned |
+| 3 | WtP **research run** per `references/run-plan.md`, carried out with subagents | default for *Market volume* and *Economic viability*: factor scoped into sub-questions, every number cross-checked by a 3-lens adversarial panel (source / recency / scope), plus a completeness critic |
 
 Rules of thumb:
-- **Capability decides.** If `Workflow` is available, use the workflow tiers; Tier 1 is only the fallback (as in `SKILL.md`).
+- **The factor decides** (as in `SKILL.md`).
 - **Tier 3** for the quantitative, decision-driving factors — *Market volume* and *Economic viability* — where a wrong number misleads the score. Tier 3's adversarial number-checking is built for exactly this.
-- **Tier 2** for the other factors and for broad coverage of an open question, where WtP-specific shaping matters less.
-- **Always degrade gracefully:** if `Workflow` is not available, fall back to Tier 1 and tell the team in one plain sentence without tool names (e.g. "This environment can't run the larger automated research team, so I'll use individual research helpers instead — same goal, a bit more step by step."). Never block on a missing tool.
+- **Tier 2** for the other factors and for broad coverage of an open question, where WtP-specific shaping matters less. Where the session offers no built-in deep research, use Tier 1.
+- **Always degrade gracefully:** where subagents are missing, do the research yourself by this guide and tell the team in one plain sentence without tool names (e.g. "I can't call research helpers here, so I'll do the research myself, step by step — same goal, fewer cross-checks."). Never block on a missing tool.
 - Whatever the tier, **evidence in, score and confidence colour out by the team.**

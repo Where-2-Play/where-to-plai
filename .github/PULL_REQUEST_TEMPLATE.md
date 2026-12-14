@@ -6,7 +6,7 @@ Briefly describe the change and the motivation (the "why").
 
 - [ ] Skill(s)
 - [ ] Agent(s)
-- [ ] Workflow blueprint (`references/workflow-blueprint.md`)
+- [ ] Run plan (`references/run-plan.md`)
 - [ ] Template(s) or worked example(s)
 - [ ] Docs / README
 - [ ] Repo tooling / CI

@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Something in a skill, agent, command, or workflow misbehaved
+about: Something in a skill, agent, command, or run plan misbehaved
 title: "[bug] "
 labels: bug
 ---
@@ -16,8 +16,8 @@ Name the specific piece involved (helps us route it quickly):
 - **Skill / command:** e.g. `where-to-plai:attractiveness-map`
 - **Agent:** e.g. `market-research`, `score-examiner`, a `persona-*` or
   `advisor-*` agent
-- **Workflow:** e.g. the market-research, advisory-board or
-  customer-discovery workflow
+- **Run plan:** e.g. the market-research, advisory-board or
+  customer-discovery run
 
 ## Steps to reproduce
 
@@ -36,7 +36,7 @@ What you expected to happen instead.
 
 - **Claude Code version:**
 - **Surface:** e.g. Claude Code CLI, or another Agent Skills surface
-- **Plugin version:** e.g. `1.1.0` (see `.claude-plugin/plugin.json`)
+- **Plugin version:** e.g. `1.1.1` (see `.claude-plugin/plugin.json`)
 - **OS:**
 
 ## Additional context

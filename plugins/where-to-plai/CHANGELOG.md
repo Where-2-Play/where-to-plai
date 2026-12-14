@@ -7,8 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] — 2026-12-14
+
+The plugin no longer has Claude write and run workflows; the same steps now run with subagents.
+
 ### Changed
-- Market research (Tier 3): every figure gets its own three-lens check again (source, recency, scope; one agent per lens and figure, up to 12 figures), as in the pre-built script. 1.1.0 had bundled this into three agents that each checked all figures at once.
+- Market research (Tier 3), the advisory board and customer discovery no longer ask Claude to write a workflow from a blueprint and run it. Each skill now carries the same steps, prompts and answer shapes as a **run plan** (`references/run-plan.md`, formerly `workflow-blueprint.md`), and Claude carries it out with subagents: the board members and the persona interviews still run in parallel, each in its own context. Digest, scoping and synthesis are now done by Claude in the session instead of by an agent of their own, and the answer shapes are asked for in the prompt instead of being enforced by the workflow.
+- These three functions now work the same way on every surface that has subagents, not only in Claude Code. Without subagents the skills go through the steps themselves and say so.
+- Market research (Tier 3): every figure gets its own three-lens check again (source, recency, scope; one subagent per lens and figure, up to 12 figures), as in the pre-built script. 1.1.0 had bundled this into three agents that each checked all figures at once.
+- Market research: the tier is now picked by the factor, no longer by whether the `Workflow` tool is present. Tier 2 uses the deep research the surface offers and falls back to the bundled `market-research` subagent where there is none.
+- Docs, READMEs, `SECURITY.md` and the GitHub templates updated accordingly; `docs/workflows.md` is now `docs/run-plans.md`.
 
 ## [1.1.0] — 2026-11-10
 
@@ -184,7 +192,8 @@ Initial prototype scaffold for co-creation with the methodology's authors.
 - [README.md](README.md) — plugin overview, installation, and usage.
 - [Documentation](../../docs/usage.md) — long-form usage, methodology, and architecture docs.
 
-[Unreleased]: https://github.com/Where-2-Play/where-to-plai/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Where-2-Play/where-to-plai/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/Where-2-Play/where-to-plai/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Where-2-Play/where-to-plai/compare/v1.0.4...v1.1.0
 [1.0.4]: https://github.com/Where-2-Play/where-to-plai/compare/v1.0.3...v1.0.4
 [1.0.3]: https://github.com/Where-2-Play/where-to-plai/compare/v1.0.2...v1.0.3

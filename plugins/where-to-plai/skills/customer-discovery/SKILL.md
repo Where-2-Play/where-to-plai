@@ -12,31 +12,18 @@ Run **synthetic customer discovery** for one opportunity and produce a **prelimi
 
 The skill **does output a draft score** (Low / Mid / High / Super High) and a proposed confidence colour — both for the team to **accept or override** — plus the load-bearing assumptions and an interview kit for the real conversations.
 
-## How to run it — detect the engine first
+## How to run it
 
-**Step 0 — capability check.** Before anything else, check whether a **`Workflow`** tool is available on this surface. **IF yes (Claude Code)** → write and run the discovery workflow from the blueprint (Path A). **IF not (Cowork / Agent-SDK and other surfaces)** → run the in-skill fallback (Path B). Never block on the missing tool.
+The interview round runs in three steps, and `references/run-plan.md` fixes the prompts and the shape of each answer. Read it in full before you start and keep its steps and wording as they are; the anti-sycophancy wording and the persona spread are what make the draft usable, so don't soften or shorten them.
 
-**What the team hears.** On Path B, say so in one plain sentence without tool names — e.g. *"This environment can't run the larger automated interview set-up, so I'll run the persona interviews myself, one after another — same goal, a bit more step by step."* Throughout, keep the machinery out of what you tell the team: no agents, subagents, runs, workflows, tools or what went wrong inside them — talk about personas, interviews and findings. If something failed, say only what it means for the result (e.g. "one persona is missing, so the picture is thinner").
+1. **Fill the inputs** (`opportunity`, and where known `application`, `customer`, `value_prop`) from the team's request and the worksheets.
+2. **Personas.** One subagent with web search derives 4–6 **diverse** personas — the **economic buyer separate from the user**, and a **skeptic, an incumbent-loyalist and a laggard**, not only the eager early adopter. Derive them per opportunity: there are no bundled customer-persona agents, and `persona-optimist` / `persona-skeptic` are idea/scoring-debate lenses, *not* customers.
+3. **Interviews.** One subagent **per persona**, all started in one turn, role-plays a realistic, **non-sycophantic** interview (real objections, status-quo inertia, "I already have a solution", budget reality). Each persona answers in its own context, so the interviews stay independent. Keep each interview's full text for saving.
+4. **Synthesis.** Yourself, write the **draft score**, an **honest, proposed red/orange/green confidence**, the **rationale**, the **key assumptions**, a **Mom-Test interview kit** of 5–8 questions and a **SYNTHETIC / directional-only** note.
 
-### Path A — workflow written from the blueprint (Claude Code)
+**Where subagents are missing.** On a surface without subagents, derive the personas yourself and **role-play each interview in turn**, with the same prompts. The personas then share one context and are less independent — treat the result as **lower rigor**, and say so in one plain sentence without tool names — e.g. *"I can't run the interviews separately here, so I'll play the personas one after another — same goal, a bit less independent."* Never block on the missing tool.
 
-The plugin ships the interview set-up as a **blueprint**, not as a script: `references/workflow-blueprint.md` fixes the phases, prompts and output schemas. You write the workflow script from it and run it.
-
-1. Read `references/workflow-blueprint.md` in full. If the `workflow-authoring` skill is listed, load it for the script API.
-2. Fill the inputs (`opportunity`, and where known `application`, `customer`, `value_prop`) from the team's request and the worksheets.
-3. Write the script from the blueprint and run it inline with `Workflow({ script: … })`. Keep the blueprint's phases, prompts and schemas as they are; the anti-sycophancy wording and the persona spread are what make the draft usable, so don't soften or shorten them. Running this workflow is what the team asked for by invoking this skill.
-4. If `Workflow` refuses or the script fails, fix an obvious script error once; otherwise continue with Path B.
-
-The workflow: (1) one grounded agent derives 4–6 **diverse** personas via web search — the **economic buyer separate from the user**, and a **skeptic, an incumbent-loyalist and a laggard**, not only the eager early adopter; (2) one agent **per persona** role-plays a realistic, **non-sycophantic** interview (real objections, status-quo inertia, "I already have a solution", budget reality); (3) one synthesis agent returns a **draft score**, an **honest, proposed red/orange/green confidence**, **rationale**, **key assumptions**, a **Mom-Test interview kit** and a **SYNTHETIC / directional-only** note.
-
-### Path B — in-skill fallback (Cowork / Agent-SDK)
-
-**Degrade gracefully** and reproduce the same flow yourself. Derive the customer personas per opportunity — there are no bundled customer-persona agents, and `persona-optimist` / `persona-skeptic` are idea/scoring-debate lenses, *not* customers.
-1. Generate 4–6 **diverse, skeptical** personas (buyer vs. user; a skeptic, an incumbent-loyalist and a laggard), grounded with web search where you have it.
-2. Interview each persona — as subagents where supported, otherwise **role-play each sequentially in-skill** — instructing each to resist agreeableness and voice real objections, switching barriers and budget reality.
-3. Synthesise the same output: a **draft score**, an **honest, proposed** red/orange/green confidence, rationale, **key assumptions** to validate, and a 5–8 question **interview kit**. Keep each interview's full text for saving.
-
-In-skill role-play shares one context, so the personas are less independent — treat the fallback as **lower rigor**.
+**What the team hears.** Keep the machinery out of what you tell the team: no agents, subagents, runs, tools or what went wrong inside them — talk about personas, interviews and findings. If something failed, say only what it means for the result (e.g. "one persona is missing, so the picture is thinner").
 
 ## After it reports
 

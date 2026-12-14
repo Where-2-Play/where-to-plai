@@ -160,14 +160,13 @@ The "deep research" support for the Attractiveness Map. It gathers **cited, unce
 market evidence per opportunity/factor and writes it into the workspace with an **evidence colour per
 claim** and its source — it **collects evidence, it does not set scores or the factor-level confidence
 colour** (the team sets both on Worksheet 2; the skill may propose a colour). Sources are shown with
-the findings by default. The skill is
-**capability-driven**: it first checks whether the Claude Code `Workflow` tool exists on this surface,
-then picks one of **three tiers** — Tier 1 (the bundled `market-research` subagent, the portable
-fallback when `Workflow` is absent), Tier 2 (the built-in `deep-research` workflow, the default for Implementation
-obstacles, Time to revenues, External risks and any broad or open question), or Tier 3 (the WtP research workflow, written from the skill's blueprint, factor-tuned for **Market volume** and
+the findings by default. The skill picks one of **three tiers** by the factor — Tier 1 (the bundled
+`market-research` subagent, for a single focused question and as the fallback for Tier 2), Tier 2 (the
+built-in deep research of the surface, the default for Implementation
+obstacles, Time to revenues, External risks and any broad or open question), or Tier 3 (the WtP research run, carried out with subagents from the skill's run plan, factor-tuned for **Market volume** and
 **Economic viability**, checking every number through three lenses: source, recency, scope). Flags `--deep` (Tier 2) and
-`--wtp` (Tier 3) override the default when the team is explicit. On the fallback it tells the team in
-one plain sentence, without tool names. See [workflows.md](workflows.md) for
+`--wtp` (Tier 3) override the default when the team is explicit. Where subagents are missing it does the
+research itself and tells the team in one plain sentence, without tool names. See [run-plans.md](run-plans.md) for
 the full tier model.
 
 **Auto-activates on:** "research this market", "how big is this market", "find evidence for market
@@ -176,8 +175,8 @@ volume", "research the competition", "TAM SAM SOM for this opportunity", "who ar
 
 **Bundled references:** `references/research-guide.md` (how to brief the engine per factor,
 source-quality and cross-checking rules, the evidence colours, the "surface uncertainty, don't
-bluff" principle, and tier selection) and `references/workflow-blueprint.md` (the Tier-3 workflow:
-phases, prompts, verification lenses and output schemas).
+bluff" principle, and tier selection) and `references/run-plan.md` (the Tier-3 run:
+steps, prompts, verification lenses and answer shapes).
 
 ### `customer-discovery` — draft Factor-1 score *(experimental)*
 
@@ -195,15 +194,15 @@ personas and interviews to `02_attractiveness-map/<opportunity>-customer-intervi
 SYNTHETIC, and adds the draft under the factor's *Reasoning* — the Score and Confidence fields stay
 for the team. It *does* output a draft score — but it is **directional only, a prompt to prep real interviews, never a substitute for getting out of the
 building.** It is never called research. The team accepts or overrides; final (re)scoring routes back to `attractiveness-map`. It
-is capability-driven (Path A runs a workflow Claude writes from the skill's blueprint when `Workflow`
-exists; a lower-rigor in-skill role-play fallback otherwise).
+follows the skill's run plan with subagents (one for the personas, then one per interview, in parallel);
+where subagents are missing it role-plays the interviews itself, at lower rigor.
 
 **Auto-activates on:** "synthetic customer interviews", "draft a compelling-reason-to-buy score",
 "simulate customer feedback for this opportunity", "customer discovery for worksheet 2", "what would
 customers think of this opportunity".
 
-**Bundled references:** `references/workflow-blueprint.md` (the interview workflow: phases, prompts
-and output schemas).
+**Bundled references:** `references/run-plan.md` (the interview run: steps, prompts
+and answer shapes).
 
 ### `advisory-board` — multi-perspective review *(experimental)*
 
@@ -216,9 +215,9 @@ your opinion. It **never assigns a score or picks the Primary.** Each member is 
 person**; the thinker lenses are anonymous experts named by their function (a board of five, each
 labelled by its lens: Tal & Gruber — method fidelity, Score Examiner — evidence check, Jobs Analyst —
 jobs to be done / disruption, Beachhead Strategist — beachhead / whole product, Risk Inverter —
-inversion / risk). Capability-driven: Path A runs a workflow Claude writes from the skill's
-blueprint (parallel fan-out, schema-validated consensus tally) when `Workflow` exists; Path B reproduces the same three-phase output contract (digest → parallel
-board → synthesis) via subagents otherwise. If Worksheet 2 is empty it stops and advises filling it
+inversion / risk). It follows the skill's run plan in three steps (digest → parallel
+board → synthesis): the members review as subagents, each in its own context, and Claude writes the digest
+and the synthesis with the consensus tally. Where subagents are missing, Claude takes the lenses one after another. If Worksheet 2 is empty it stops and advises filling it
 first — the board reviews an existing analysis, it does not create one. See [agents.md](agents.md) for
 the roster.
 
@@ -227,7 +226,7 @@ think", "get diverse perspectives on our worksheets", "panel review", "get a sec
 map".
 
 **Bundled references:** `references/board.md` (the roster, each advisor's lens, and the "anonymous
-experts, not copies of people" framing) and `references/workflow-blueprint.md` (the board workflow).
+experts, not copies of people" framing) and `references/run-plan.md` (the board run: steps, prompts and answer shapes).
 
 ### `revisit` — the breathing loop
 
@@ -259,6 +258,6 @@ web pages in the look of the Where-to-Play web app. We're working on bringing it
 ## See also
 
 - [agents.md](agents.md) — the working agents and the experimental advisory board these skills invoke
-- [workflows.md](workflows.md) — the three workflows (shipped as blueprints) and the market-research tier model
+- [run-plans.md](run-plans.md) — the three run plans and the market-research tier model
 - [methodology.md](methodology.md) — the framework each worksheet maps to
 - [usage.md](usage.md) — a full worked run, worksheet by worksheet

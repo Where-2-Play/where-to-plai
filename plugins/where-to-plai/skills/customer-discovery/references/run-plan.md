@@ -1,6 +1,6 @@
-# Customer discovery — workflow blueprint
+# Customer discovery — run plan
 
-The specification Claude follows when it writes the customer-discovery workflow at run time (Path A in `SKILL.md`). It fixes **what** the workflow does: phases, agents, prompts, output shapes and rules. Write the script yourself from this page; keep the phases, agents, prompts and schemas as given here, and don't add phases, agents or steps of your own.
+The fixed set-up of a synthetic interview round (see *How to run it* in `SKILL.md`): three steps, who does each, the prompts and the shape of each answer. Keep the steps, prompts and shapes as given here, and don't add steps of your own.
 
 ## Inputs
 
@@ -23,53 +23,56 @@ Take them from the team's request and from Worksheet 1 / the opportunity's Works
 > The score scale is qualitative: Low / Mid / High / Super High. Confidence colour per the WtP scheme: green = significant evidence, orange = some/weak, red = none (assumption).
 > These personas are SYNTHETIC. They stand in for real customers to break the blank page and PREP real interviews — they do NOT replace getting out of the building.
 
-## Phases
+## Steps
 
-Workflow name `wtp-customer-discovery`, three phases: **Personas**, **Interviews**, **Synthesis**.
+Three steps: **Personas**, **Interviews**, **Synthesis**.
 
-### 1. Personas — one agent with web search, schema `PERSONAS`
+### 1. Personas — one subagent with web search, shape `PERSONAS`
 
-Prompt (after the framing and context blocks):
+Use a general-purpose subagent that can search the web. There are no bundled customer-persona agents, and `persona-optimist` / `persona-skeptic` are idea/scoring-debate lenses, *not* customers. Prompt (after the framing and context blocks):
 
 > Derive 4–6 DIVERSE synthetic customer personas for this opportunity, GROUNDED in web search. Search for the real segment roles, their actual day-to-day pains, the existing alternatives/incumbents they rely on today, and their budget realities — do not invent generic personas.
 > Diversity is REQUIRED:
 > - Separate the economic BUYER from the end USER (they judge "compelling reason" differently).
 > - Include a SKEPTIC, an INCUMBENT-LOYALIST (happy with the status quo), and a LAGGARD — not only the eager early adopter.
 > For each persona give: name, real role, buyer_or_user, grounded segment_context (incl. budget reality), specific pains, current_alternative (status quo), and why_skeptical. Add a one-line grounding_note on what the search established.
+> Answer in this shape: *‹the `PERSONAS` shape›*
 
-**Stop rule:** if no personas come back, end here and return: *Could not derive personas — provide at least an opportunity description (and ideally application, customer and value_prop) so the personas can be grounded.*
+**Stop rule:** if no personas come back, stop here and tell the team: *Could not derive personas — provide at least an opportunity description (and ideally application, customer and value_prop) so the personas can be grounded.*
 
-### 2. Interviews — one agent per persona, all in parallel, medium effort, schema `INTERVIEW`
+### 2. Interviews — one subagent per persona, all in parallel, shape `INTERVIEW`
 
-Each persona gets its own agent, so the interviews stay independent. Prompt (after the framing block):
+Each persona gets its own subagent, started in one turn, so the interviews stay independent. Prompt (after the framing block):
 
 > You ARE this customer. Stay fully in character and answer as this person would in a real discovery interview — do NOT be an agreeable assistant.
-> PERSONA: *‹persona as JSON›*
+> PERSONA: *‹persona›*
 > THE OPPORTUNITY / OFFER BEING PITCHED TO YOU: *‹context block›*
 > React REALISTICALLY and SKEPTICALLY. CRITICAL — resist LLM sycophancy: do not be helpful, do not be agreeable, do not pretend interest you would not have. Voice your real objections, status-quo inertia and switching costs, the "I already have a solution that's good enough" reflex, and budget/priority reality. Only say the reason to buy is compelling if it genuinely would be FOR YOU — otherwise say plainly that it is not, and why.
 > Report: would_engage (yes/maybe/no), the compelling_reason in your own words (or its absence), your objections, your switching_barriers, any willingness_to_pay_signals, and a blunt candid_verdict.
+> Answer in this shape: *‹the `INTERVIEW` shape›*
 
-Fill in the persona name if an interview omits it; drop empty results and note how many completed.
+Fill in the persona name if an interview omits it; drop empty results and note how many completed. Keep each interview's full text for saving.
 
-### 3. Synthesis — one agent, high effort, schema `SYNTHESIS`
+If this surface has no subagents, derive the personas yourself (with web search where you have it) and role-play the interviews one after another, with the same prompts. The personas then share one context and are less independent, so treat the result as **lower rigor** and say so.
 
-Prompt (after the framing and context blocks):
+### 3. Synthesis — you, shape `SYNTHESIS`
 
-> Below are *‹n›* synthetic customer interviews as JSON: *‹interviews as JSON›*
-> Synthesise them into a PROVISIONAL DRAFT for Worksheet 2, Factor 1 (Compelling reason to buy) that the human team can ACCEPT or OVERRIDE:
-> - draft_score: exactly one of Low | Mid | High | Super High — the proposed Factor-1 score, judged through the customers' eyes (unmet need? whole solution? much better than the current alternative?).
-> - confidence: red | orange | green — a PROPOSED colour for the team to accept or change, judged HONESTLY. Synthetic-only evidence is typically ORANGE; use RED if the personas diverge sharply or the reason to buy is weak/contested; go higher ONLY if strong web corroboration backs it. Do NOT inflate, and do NOT hard-cap below green. Give a one-line confidence_reason.
-> - rationale: why this draft score, grounded in the interviews (note buyer-vs-user divergence and switching barriers).
-> - key_assumptions: the load-bearing assumptions the draft rests on, to validate with REAL customers.
-> - interview_kit: 5–8 concrete Mom-Test-style questions about the customer's WORLD and PAST behaviour (not pitches, not "would you buy" hypotheticals) for the team to ask real customers next.
-> - synthetic_note: an explicit label that this is SYNTHETIC and DIRECTIONAL ONLY, the score is a provisional draft, and it must be replaced with real interview evidence.
-> The draft score is a starting point to break the blank page — the team decides.
+Synthesise the interviews into a PROVISIONAL DRAFT for Worksheet 2, Factor 1 (Compelling reason to buy) that the human team can ACCEPT or OVERRIDE:
 
-## Return value
+- draft_score: exactly one of Low | Mid | High | Super High — the proposed Factor-1 score, judged through the customers' eyes (unmet need? whole solution? much better than the current alternative?).
+- confidence: red | orange | green — a PROPOSED colour for the team to accept or change, judged HONESTLY. Synthetic-only evidence is typically ORANGE; use RED if the personas diverge sharply or the reason to buy is weak/contested; go higher ONLY if strong web corroboration backs it. Do NOT inflate, and do NOT hard-cap below green. Give a one-line confidence_reason.
+- rationale: why this draft score, grounded in the interviews (note buyer-vs-user divergence and switching barriers).
+- key_assumptions: the load-bearing assumptions the draft rests on, to validate with REAL customers.
+- interview_kit: 5–8 concrete Mom-Test-style questions about the customer's WORLD and PAST behaviour (not pitches, not "would you buy" hypotheticals) for the team to ask real customers next.
+- synthetic_note: an explicit label that this is SYNTHETIC and DIRECTIONAL ONLY, the score is a provisional draft, and it must be replaced with real interview evidence.
 
-`opportunity`, `factor` ("Compelling reason to buy"), the personas, the grounding note, the interviews, the synthesis, and the reminder: *SYNTHETIC, DIRECTIONAL ONLY — persona output is an assumption to validate with real people, never research (no "research shows" / "customers said"). The draft score and confidence colour for "Compelling reason to buy" are proposals for the team to set — not a verdict. Real customer contact stays the gold standard; keep the human in the loop and re-score once real evidence arrives.*
+The draft score is a starting point to break the blank page — the team decides.
 
-## Schemas
+## What the team gets
+
+The personas with the grounding note, the interviews, the synthesis, and the reminder: *SYNTHETIC, DIRECTIONAL ONLY — persona output is an assumption to validate with real people, never research (no "research shows" / "customers said"). The draft score and confidence colour for "Compelling reason to buy" are proposals for the team to set — not a verdict. Real customer contact stays the gold standard; keep the human in the loop and re-score once real evidence arrives.*
+
+## Answer shapes
 
 `PERSONAS`:
 
