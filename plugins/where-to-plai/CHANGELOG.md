@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] — 2026-12-31
+
+The documentation now matches what the plugin does since 1.2.0, and its map starts where a newcomer should.
+
 ### Changed
 - Documentation brought in line with 1.2.0: how `revisit` records evidence and proposes colour moves, the question about too-broad markets in Worksheet 2, the orientation in Worksheet 3, and what runs where.
 - The documentation map in the README starts with the plugin README and also lists the changelog, privacy, license and contribution pages. The usage guide explains its technical terms.
@@ -212,7 +216,8 @@ Initial prototype scaffold for co-creation with the methodology's authors.
 - [README.md](README.md) — plugin overview, installation, and usage.
 - [Documentation](../../docs/usage.md) — long-form usage, methodology, and architecture docs.
 
-[Unreleased]: https://github.com/Where-2-Play/where-to-plai/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/Where-2-Play/where-to-plai/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/Where-2-Play/where-to-plai/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Where-2-Play/where-to-plai/releases/tag/v1.2.0
 [1.1.1]: https://github.com/Where-2-Play/where-to-plai/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Where-2-Play/where-to-plai/compare/v1.0.4...v1.1.0
