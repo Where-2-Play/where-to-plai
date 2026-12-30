@@ -30,6 +30,8 @@ A Claude Code plugin that guides startup and innovation teams through the Market
 /plugin install where-to-plai@where-to-plai
 ```
 
+The Claude desktop app also works once you connect your project folder; see [Requirements](plugins/where-to-plai/README.md#requirements).
+
 **Full edition.** Anthropic's plugin directory accepts only Markdown, text, JSON, YAML and images from community plugins, no scripts. That is why this edition leaves out two features that need scripts: the worksheet view (the filled worksheets as web pages in the look of the Where-to-Play web app) and the bundled multi-agent workflows. Both are in the full edition, [Where-2-Play/where-to-plai-plus](https://github.com/Where-2-Play/where-to-plai-plus), installed from its own marketplace.
 
 Or test locally without installing:
@@ -52,16 +54,19 @@ From there you work the three worksheets — Market Opportunity Set, Attractiven
 
 | Document | Purpose |
 |---|---|
+| [plugin README](plugins/where-to-plai/README.md) | Start here: what the plugin does, installation, requirements and troubleshooting. |
 | [docs/usage.md](docs/usage.md) | Getting started and the day-to-day workflow through the worksheets. |
+| [docs/methodology.md](docs/methodology.md) | The Market Opportunity Navigator / Where-to-Play methodology behind the plugin. |
+| [docs/examples.md](docs/examples.md) | The bundled worked examples — Augury, Inergio, Ceal. |
 | [docs/skills.md](docs/skills.md) | The 8 skills — the guide plus one per worksheet and the supporting steps. |
+| [docs/templates.md](docs/templates.md) | The worksheet templates scaffolded into your project workspace. |
 | [docs/agents.md](docs/agents.md) | The agent roster: 5 working agents (2 of them experimental personas) and the 4 experimental advisory-board advisors. |
 | [docs/run-plans.md](docs/run-plans.md) | The three run plans (market research, advisory board, customer discovery) that Claude carries out with subagents, and the market-research tiers. |
-| [docs/templates.md](docs/templates.md) | The worksheet templates scaffolded into your project workspace. |
-| [docs/examples.md](docs/examples.md) | The bundled worked examples — Augury, Inergio, Ceal. |
-| [docs/methodology.md](docs/methodology.md) | The Market Opportunity Navigator / Where-to-Play methodology behind the plugin. |
 | [docs/architecture.md](docs/architecture.md) | How skills, agents, run plans, and templates fit together. |
 | [docs/development.md](docs/development.md) | How the plugin is built, checked and released. |
-| [plugin README](plugins/where-to-plai/README.md) | The installable plugin's own README — overview, components, requirements. |
+| [CHANGELOG](plugins/where-to-plai/CHANGELOG.md) | What changed in each version. |
+| [PRIVACY](plugins/where-to-plai/PRIVACY.md) · [NOTICE](plugins/where-to-plai/NOTICE.md) | What happens to your data · what the license allows. |
+| [CONTRIBUTING](CONTRIBUTING.md) · [SECURITY](SECURITY.md) · [CODE_OF_CONDUCT](CODE_OF_CONDUCT.md) | Feedback and pull requests · reporting a vulnerability · how we treat each other. |
 
 ## Repository layout
 

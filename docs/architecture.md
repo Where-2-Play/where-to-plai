@@ -84,7 +84,7 @@ The `market-research` skill picks its tier by the **factor** being researched:
    (scope → parallel search → fetch → verify → cited synthesis); Claude Code has one. The
    default for broad/open questions and for the non-quantitative factors. Where a surface has none, the
    skill uses Tier 1.
-3. **Tier 3 — the WtP research run, carried out from the skill's run plan.** Factor-tuned; scopes into
+3. **Tier 3 — the Where-to-Play research run, carried out from the skill's run plan.** Factor-tuned; scopes into
    falsifiable sub-questions, then checks **every number** through its own three-lens panel (source / recency /
    scope) plus a completeness critic. Applies to
    exactly the two quantitative factors — **Market volume** and **Economic viability**.

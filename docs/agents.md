@@ -63,7 +63,7 @@ confidence colour (the team sets both); never launders an estimate into a fact, 
 reports synthetic-persona output as research.
 
 > The `market-research` *skill* uses this agent for single focused questions (Tier 1) and as the
-> search subagent of its WtP research run for Market volume and Economic viability (Tier 3). For broad
+> search subagent of its Where-to-Play research run for Market volume and Economic viability (Tier 3). For broad
 > questions it uses the surface's built-in deep research (Tier 2). See [run-plans.md](run-plans.md).
 
 ### `score-examiner`

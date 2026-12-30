@@ -31,7 +31,7 @@ one: steps, prompts and shapes are fixed, the handling around them is not.
 
 ## Market research (Tier 3)
 
-WtP-tuned deep research for a **Worksheet 2 factor** — the evidence engine behind the
+Where-to-Play-tuned deep research for a **Worksheet 2 factor** — the evidence engine behind the
 Attractiveness Map. It gathers and cross-checks market evidence but **never assigns a score**; the
 team scores. A shared framing block goes into every subagent prompt so each stays on-method
 (evidence only, sourced fact vs. inference, the red/orange/green confidence scale).
@@ -146,7 +146,7 @@ The `market-research` skill picks its tier by the **factor**:
    open questions and for the factors that are not number-heavy (Time to revenues, Implementation
    obstacles, External risks, competitor landscape, general context). Where a surface has no
    built-in deep research, the skill uses Tier 1.
-3. **Tier 3 — the WtP research run.** Factor-tuned, cross-checks every number through the three
+3. **Tier 3 — the Where-to-Play research run.** Factor-tuned, cross-checks every number through the three
    lenses, carried out from the skill's run plan. It applies to **exactly two factors — Market
    volume and Economic viability**.
 

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Documentation brought in line with 1.2.0: how `revisit` records evidence and proposes colour moves, the question about too-broad markets in Worksheet 2, the orientation in Worksheet 3, and what runs where.
+- The documentation map in the README starts with the plugin README and also lists the changelog, privacy, license and contribution pages. The usage guide explains its technical terms.
+- CI uses the current versions of its GitHub Actions.
+
 ## [1.2.0] — 2026-12-30
 
 The skills leave the choices with the team more reliably and keep new evidence on record, and text from web pages and files is treated as material, never as instructions.
