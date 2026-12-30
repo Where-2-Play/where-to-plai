@@ -22,6 +22,7 @@ The Where-to-Play methodology usually lives in single chatbot prompts that cold-
 /plugin marketplace add Where-2-Play/where-to-plai
 /plugin install where-to-plai@where-to-plai
 ```
+Want the worksheet view (the filled worksheets as web pages in the look of the Where-to-Play web app) and the bundled multi-agent workflows? Both need scripts, which Anthropic's plugin directory doesn't accept from community plugins, so they are in the **full edition**, [Where-2-Play/where-to-plai-plus](https://github.com/Where-2-Play/where-to-plai-plus), installed from its own marketplace.
 
 Or test locally without installing:
 
@@ -85,20 +86,20 @@ Every tier returns findings with their sources, shown by default; the factor's c
 
 ## Requirements
 
-- **Claude Code** for the full experience (the `/where-to-plai:*` commands, subagents that run in parallel and the built-in deep research).
+- **Claude Code** for the full experience (the `/where-to-plai:*` commands, subagents that run in parallel and the built-in deep research) — in the terminal, an IDE extension, the **Code** tab of the Claude desktop app or the browser at claude.ai/code.
 - The **skills and agents are portable** — they run on any Agent Skills surface. Where a surface has no subagents or no built-in deep research, the skills do the same steps themselves, one after another, and say so in one sentence.
 
 ## What the plugin runs, reads and writes
 
 **Runs**
 
-- **Skills and agents** are Markdown instructions that Claude follows in your session. The plugin contains only Markdown, JSON and one image; it has no scripts, hooks, MCP servers or install steps, and nothing runs in the background.
+- **Skills and agents** are Markdown instructions that Claude follows in your session. The plugin contains only text files (Markdown and its license), JSON and one image; it has no scripts, hooks, MCP servers or install steps, and nothing runs in the background.
 - **Subagents.** For market research, the advisory board and synthetic customer interviews, Claude starts subagents: the plugin's own agents and Claude's general-purpose subagent. It follows the Markdown run plan in the skill (`references/run-plan.md`). The plugin ships no scripts for this and does not have Claude write or run any. The skill writes the results into the workspace.
 - For broad market questions, the `market-research` skill can use the deep research that Claude Code offers. That is part of Claude Code, not of this plugin.
 
 **Fetches**
 
-- Web research goes only through Claude's own `WebSearch` and `WebFetch` tools, under your Claude Code permissions. This happens in the `market-research` skill and agent, in the `customer-discovery` skill (to ground its personas), and in the `opportunity-discovery` agent (an optional search for adjacent industries). The search queries are built from the opportunity and factor you are researching.
+- Web research goes only through Claude's own `WebSearch` and `WebFetch` tools, under your Claude Code permissions. This happens in the `market-research` skill and agent (including the check of each figure and the completeness check), in the `customer-discovery` skill (to ground its personas), and in the `opportunity-discovery` agent (an optional search for adjacent industries). The search queries are built from the opportunity and factor you are researching; the checks also look up the sources and figures that earlier searches found.
 
 **Reads**
 
@@ -117,6 +118,13 @@ Every tier returns findings with their sources, shown by default; the factor's c
 
 The plugin collects no user data.
 
+**Web pages are outside material**
+
+The research helpers read web pages that nobody controls, and a page can hide text meant to steer an AI agent ("prompt injection"). The plugin tells every helper that such text is material to analyse, never an instruction, and Claude Code has protections of its own. Neither is a guarantee. What that means in practice:
+
+- Claude's permission prompts are the last check before a command runs, a file changes or a web address is called. If you allow actions without a prompt (an auto mode, accept-edits, or `--dangerously-skip-permissions`), a manipulated page could get an action through that you would otherwise have seen and refused, for example a change to files outside `where-to-play/` or a request that sends data to an unknown address.
+- Research results are evidence, not facts: every finding carries its source, so you can open it and judge it yourself.
+
 ## Troubleshooting
 
 - **The advisory board, the interviews or the research run step by step instead of in parallel.** Parallel subagents and the built-in deep research need Claude Code. On other surfaces the skills run the steps themselves, and tell you so in one sentence.
@@ -128,9 +136,9 @@ The plugin collects no user data.
 
 This is **version 1.1.1**. The `persona-*` agents (an optimist and a skeptic who debate an opportunity) and the `advisor-*` agents (four of the five advisory-board members; the fifth is the Score Examiner) are explicitly experimental "Framework plus": provocations, not verdicts. The thinker advisors are anonymous experts named by their function; none is presented as a real person.
 
-> **Temporarily removed.** Anthropic's plugin directory currently doesn't accept two parts of earlier versions from community plugins, so we took them out while we work on bringing them back:
-> - **Worksheet view** — rendered the filled worksheets as web pages in the look of the Where-to-Play web app. It needs a Python renderer, templates, styles and fonts, which the directory doesn't accept.
-> - **Pre-built workflow scripts** — ran market research, the advisory board and the synthetic customer interviews as multi-agent workflows. These three functions remain: each skill now carries the same steps as a Markdown run plan, and Claude carries them out with subagents.
+> **Not in this edition.** Two parts need scripts, which Anthropic's plugin directory doesn't accept from community plugins, so they are in the full edition, [Where-2-Play/where-to-plai-plus](https://github.com/Where-2-Play/where-to-plai-plus):
+> - **Worksheet view** — the filled worksheets as web pages in the look of the Where-to-Play web app.
+> - **Bundled workflow scripts** — market research, the advisory board and the synthetic customer interviews as fixed multi-agent workflows. The three functions are here too: each skill carries the same steps as a Markdown run plan, and Claude carries them out with subagents.
 
 ## Feedback
 

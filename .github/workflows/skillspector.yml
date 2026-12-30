@@ -1,0 +1,47 @@
+name: SkillSpector
+
+on:
+  push:
+    branches: [ main, next ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: "17 4 * * 1"   # weekly, Monday morning
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  skillspector:
+    name: SkillSpector
+    runs-on: ubuntu-latest
+    env:
+      # Pinned so a new release can't change the result without notice.
+      SKILLSPECTOR: "skillspector==2.14.0"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+
+      # Static analysis only (--no-llm): no API key, nothing leaves the runner.
+      - name: Scan the plugin
+        run: |
+          uvx --python 3.13 "$SKILLSPECTOR" scan plugins/where-to-plai --recursive --no-llm \
+            --format json --output skillspector.json || true
+
+      - name: Fail on medium or worse
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          d = json.load(open("skillspector.json")); r = d["risk_assessment"]
+          serious = [i for i in d["issues"] if i["severity"] in ("CRITICAL", "HIGH", "MEDIUM")]
+          for i in d["issues"]:
+              print(f"{i['severity']} {i['category']} / {i['pattern']}: {i['location']['file']}:{i['location']['start_line']}")
+          print(f"score {r['score']}, {r['recommendation']}, {len(d['issues'])} findings, {len(serious)} medium or worse")
+          sys.exit(1 if serious else 0)
+          PY

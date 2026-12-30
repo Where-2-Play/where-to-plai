@@ -249,11 +249,11 @@ market", "our assumptions changed", "breathe the worksheets".
 **Bundled references:** `references/revisit-guide.md` (the re-evaluation triggers, the assumption-map
 mechanics, and how to keep score history without overwriting).
 
-### Worksheet view — temporarily removed
+### Worksheet view — in the full edition
 
-Anthropic's plugin directory currently doesn't accept the files the worksheet view needs (its Python
-renderer, templates, styles and fonts), so we took it out for now. It rendered the filled worksheets as
-web pages in the look of the Where-to-Play web app. We're working on bringing it back.
+The worksheet view renders the filled worksheets as web pages in the look of the Where-to-Play web app.
+It needs a Python script, which Anthropic's plugin directory doesn't accept from community plugins, so
+it is part of the full edition, [Where-2-Play/where-to-plai-plus](https://github.com/Where-2-Play/where-to-plai-plus).
 
 ## See also
 

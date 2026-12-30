@@ -34,7 +34,7 @@ Where this session offers a built-in deep-research capability (Claude Code does)
 `references/run-plan.md` fixes the steps, prompts, lenses and the shape of each answer.
 
 1. Read `references/run-plan.md` in full.
-2. Fill the inputs: `opportunity`, `factor`, `constraints` (segment / geography / horizon).
+2. Collect the inputs: `opportunity`, `factor`, `constraints` (segment / geography / horizon).
 3. Run the five steps with subagents as the plan says. Keep its steps, prompts, lenses and shapes as they are; the number cross-checking is the point of this tier, so don't drop or merge steps. Running it is what the team asked for when they asked for this research.
 4. If a step fails, repeat it once; if it fails again, go on with what you have and say what is missing from the result.
 

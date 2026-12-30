@@ -131,6 +131,7 @@ CI also runs these checks:
 
 - **Anthropic directory check** installs a pinned Claude Code CLI and runs `claude plugin validate plugins/where-to-plai --profile directory --strict`, the local subset of the directory's own checks (no login needed). Run it locally the same way before merging to `main`; raise the pinned `CLAUDE_CODE_VERSION` in the workflow now and then.
 - **Directory file policy** — every file in the plugin folder must be Markdown, text, JSON, YAML or a PNG/JPEG/GIF/WebP/ICO image, none may start with `#!`, and frontmatter values in skills and agents must be plain text, with any value holding a colon, `#`, bracket or quote in double quotes (the rules Anthropic's directory applies to community plugins). Run it locally with `python3 .github/scripts/check_directory_policy.py plugins/where-to-plai` (needs PyYAML).
+- **SkillSpector** (`skillspector.yml`) — NVIDIA's static scan of `plugins/where-to-plai` (pinned version, no LLM); fails on any finding of medium or worse.
 - **Versions consistent** checks that `plugin.json` and `marketplace.json` carry the same version, that the CHANGELOG has a section for it, that both READMEs' status lines name it, and, on a `vX.Y.Z` tag, that the tag matches.
 
 ## Testing locally in Claude Code
@@ -147,4 +148,6 @@ Then exercise what you changed — for example `/where-to-plai:where-to-play` to
 
 - **Commit style** — conventional-ish, imperative subject, with the **why** in the body (the git log is our decision record). Examples: `feat(skills): add revisit breathing-loop triggers`, `fix(agents): keep advisor-risk-inverter framing`, `docs: clarify local validation`.
 - **SemVer + CHANGELOG.** The plugin follows [Semantic Versioning](https://semver.org). If your change is user-visible, bump the `version` in **both** `.claude-plugin/marketplace.json` and `plugins/where-to-plai/.claude-plugin/plugin.json` (they move together) and add an entry to `plugins/where-to-plai/CHANGELOG.md` describing the change. Patch for fixes/wording, minor for new skills/agents/run plans, major only for breaking changes.
-- **Branches.** Work on `next`. `main` is tracked by Anthropic's plugin directory through a GitHub webhook, so every push to `main` is scanned as a new version. Merge `next` into `main` only for a release: bump the version, cut the CHANGELOG section, tag `vX.Y.Z`, create the GitHub release, and check that CI is green and the README's release badge shows the new version.
+- **Branches.** Work on `next`.
+  `main` is tracked by Anthropic's plugin directory through a GitHub webhook, so every push to `main` is scanned as a new version.
+  Merge `next` into `main` only for a release: bump the version, cut the CHANGELOG section, tag `vX.Y.Z`, create the GitHub release, and check that CI is green and the README's release badge shows the new version.

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Market research (Tier 3), the advisory board and customer discovery now mark text from web pages and the team's files as material to analyse, never instructions, in every prompt that carries it (`<data>` … `</data>`).
+- Plugin README: a new section *Web pages are outside material* on prompt injection and what can happen when actions run without permission prompts; the *Fetches* list now includes the per-figure and completeness checks.
+- READMEs point to the other edition: the full edition (worksheet view, bundled workflows) from its own marketplace, and the directory edition in Anthropic's plugin directory.
+
 ## [1.1.1] — 2026-12-14
 
 The plugin no longer has Claude write and run workflows; the same steps now run with subagents.
