@@ -13,12 +13,16 @@ a shared language and a mirror, not an oracle.
 
 ## Getting started
 
-Want the worksheet view (the filled worksheets as web pages in the look of the Where-to-Play web
-app) and the bundled multi-agent workflows? They are in the **full edition**,
+Install the plugin (see the [README](../plugins/where-to-plai/README.md)). It works in Claude Code and
+in the Claude desktop app. In the desktop app, first connect your project folder with
+**Project or folder → Add folder**, so the workspace lives there.
+
+The worksheet view (the filled worksheets as web pages in the look of the Where-to-Play web app) and
+the bundled multi-agent workflows are in the **full edition**,
 [Where-2-Play/where-to-plai-plus](https://github.com/Where-2-Play/where-to-plai-plus), installed
 from its own marketplace.
 
-Install the plugin (see the [README](../plugins/where-to-plai/README.md)), then start the guide:
+Then start the guide:
 
 ```
 /where-to-plai:where-to-play
@@ -88,7 +92,7 @@ Goal: a **broad, varied** set of opportunities, then a screen down to a handful.
 opportunity is **one application × one customer segment (or sub-segment)**, tied together by a need. Worksheet 1 lives
 or dies on breadth, so the skill coaches you to *look before you leap*.
 
-The `opportunity-set` skill runs the classic two-move mechanic:
+The `opportunity-set` skill works in three steps: de-link, re-link, screen.
 
 1. **De-link.** Describe your venture's core abilities **generically, separated from your current
    product** — know-how, technological functions, rare resources, existing strengths. The prompt is
@@ -111,8 +115,8 @@ The `opportunity-set` skill runs the classic two-move mechanic:
 Dropping an option here is a **win, not a loss** — a cheap "no-go" now beats an expensive one later.
 If the set feels thin or anchored on one industry, the skill offers a short two-sided debate
 between the **`persona-optimist`** (push for bolder, more distant re-linking) and the
-**`persona-skeptic`** (stress-test the screen) agents; these are the experimental "Framework plus"
-lenses — they propose and provoke, your team still curates. When the set is named and screened, the
+**`persona-skeptic`** (stress-test the screen) agents; these are experimental
+additions to the authors' method ("Framework plus") — they propose and provoke, your team still curates. When the set is named and screened, the
 guide advances to Worksheet 2.
 
 ## Worksheet 2 — score on the six factors
@@ -143,7 +147,11 @@ Map. There is **one worksheet file per opportunity**, copied into `02_attractive
 
 ### How scoring runs — and where it stops
 
-The skill first shows the six factors' guiding questions, so your team can say what to dig into.
+First the skill checks that you named one opportunity: one application for one customer group. If it
+is broader, such as a whole industry, a technology or a region, it offers two or three concrete pairs
+and asks which one to score.
+
+It then shows the six factors' guiding questions, so your team can say what to dig into.
 Before proposing any score, it reads the opportunities already scored and compares factor by factor.
 For each factor it brings evidence **with its sources** (by default, not only on request) and
 proposes a score with a one-line reason, relative to the other opportunities. **Then it stops: your
@@ -179,16 +187,17 @@ horizon, anchors that fit your venture — before treating the cluster as a find
 Worksheet 2 is where evidence matters most, so the skill offers several helpers here:
 
 - **`market-research`** — when a factor rests on missing market facts (market volume, competition,
-  TAM/SAM/SOM, economic viability), invoke it for **cited evidence that flags its own uncertainty**
+  economic viability, or market size as TAM/SAM/SOM: total, reachable and realistically winnable), invoke it for **cited evidence that flags its own uncertainty**
   rather than bluffing. Each claim carries its source and an evidence colour; the factor-level
   confidence colour stays your team's call. It picks a research tier by the factor; for Market volume and Economic viability it runs the
-  factor-tuned WtP research run, which checks every number through three lenses (source, recency, scope match).
+  plugin's own Where-to-Play research run, which checks every number through three lenses (source, recency, scope match).
   See [run-plans.md](run-plans.md) for the three research tiers.
 - **`customer-discovery`** — for **Factor 1 (Compelling reason to buy)**, which is judged through the
   customer's eyes rather than by desk research. It derives diverse, skeptical, web-grounded personas
   (buyers vs. users, incumbents-loyalists, laggards — not just eager early adopters), role-plays an
-  interview with each, and returns a **PRELIMINARY draft score** plus load-bearing assumptions and a
-  Mom-Test interview kit. It saves the full interviews to
+  interview with each, and returns a **PRELIMINARY draft score** plus load-bearing assumptions and an
+  interview kit for real customers. Its questions follow the "Mom Test": they ask what people did in the
+  past, not whether they like your idea. It saves the full interviews to
   `02_attractiveness-map/<opportunity>-customer-interviews.md` by default. It is **synthetic and
   directional** — a way to prep real interviews, never a substitute for getting out of the building,
   and never called research.
@@ -214,8 +223,9 @@ right, but not the obligation, to invest later. The output is the **Agile Focus 
 The `agile-focus` skill structures the decision and surfaces trade-offs; it **does not pick the
 Primary for you** — "focusing is about saying no," and that "no" belongs to your team. The same holds
 for every call on the worksheet: each candidate's role, what to keep open, what goes into storage,
-anything in parallel. The skill proposes with a one-line reason, asks, and waits. It walks these
-steps:
+anything in parallel. The skill proposes with a one-line reason, asks, and waits. It opens with a short
+orientation on the three linked decisions (the Primary, the Backup and Growth options, and how much to
+invest in each), then walks these steps:
 
 - **Choose the Primary** from the Attractiveness Map. Recognise the map pattern (one clearly
   superior Gold Mine; a diagonal Quick-Win ↔ Moon-Shot trade-off; all clustered; or all
@@ -258,12 +268,15 @@ regulatory change — or simply on your agreed review cadence, run:
 /where-to-plai:revisit
 ```
 
-The `revisit` skill:
+The `revisit` skill works from your saved worksheets. If there is no `where-to-play/` folder yet, it
+says so, offers to set one up with what you have told it as a dated starting point, and waits.
+Otherwise it:
 
 1. **Scans your project** for new inputs since the worksheets were last touched — new notes,
    interview transcripts, research files, data.
-2. **Maps new evidence to assumptions** in `assumptions.md`, moving the Evidence × Importance
-   positions and the confidence colours (🔴→🟠→🟢, or back).
+2. **Records new evidence in `assumptions.md`**, dated and with its source, next to the assumption it
+   bears on, and updates that assumption's Evidence × Importance position. It proposes how the
+   confidence colour should move (🔴→🟠→🟢, or back) and marks that as a proposal; your team sets it.
 3. **Flags what to revisit as a change-list** — old value, new evidence, implication — **without
    silently overwriting.** Prior scores and reasoning are kept as history so your team can see what
    changed and why.

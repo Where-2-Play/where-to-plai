@@ -72,7 +72,7 @@ Type these in plain language; the matching skill starts on its own.
 - **Advisory board (4 advisor agents, experimental "Framework plus")** — three anonymous expert lenses named by their function, each applying an established school of thinking (Jobs Analyst, Beachhead Strategist, Risk Inverter), plus a **Tal & Gruber** duo (with diverge/focus lenses). Convened by the `advisory-board` skill: a board of five, each labelled by its lens — Tal & Gruber (method fidelity), Score Examiner (evidence check), Jobs Analyst (jobs to be done / disruption), Beachhead Strategist (beachhead / whole product), Risk Inverter (inversion / risk).
 - **Templates** — the worksheet files scaffolded into your project workspace, plus the workspace `CLAUDE.md`.
 - **Worked examples** — Augury (WS2), Inergio (full navigator), Ceal (WS1), bundled as few-shot references.
-- **Three run plans** — for WtP-tuned deep research (`market-research`), the advisory board (digest → parallel review → synthesis) and synthetic, skeptical customer interviews (→ draft Factor-1 score). Each is a Markdown specification in the skill's `references/run-plan.md`: it fixes the steps, the prompts and the shape of each answer, and Claude carries it out with subagents.
+- **Three run plans** — for Where-to-Play-tuned deep research (`market-research`), the advisory board (digest → parallel review → synthesis) and synthetic, skeptical customer interviews (→ draft Factor-1 score). Each is a Markdown specification in the skill's `references/run-plan.md`: it fixes the steps, the prompts and the shape of each answer, and Claude carries it out with subagents.
 
 ### Market research: three tiers
 
@@ -80,7 +80,7 @@ The `market-research` skill picks a tier by the **factor** being researched:
 
 1. **Bundled subagent** — one focused question, answered by the plugin's `market-research` agent; also the fallback for tier 2.
 2. **Built-in deep research** — broad, verified web research with the deep research that Claude Code itself offers. Where a surface has none, the skill uses tier 1.
-3. **WtP research run** — for Market volume and Economic viability: the factor is split into sub-questions, and every number is checked through three lenses (source, recency, scope), each by a subagent of its own.
+3. **Where-to-Play research run** — for Market volume and Economic viability: the factor is split into sub-questions, and every number is checked through three lenses (source, recency, scope), each by a subagent of its own.
 
 Every tier returns findings with their sources, shown by default; the factor's confidence colour stays the team's call.
 
@@ -128,14 +128,14 @@ The research helpers read web pages that nobody controls, and a page can hide te
 
 ## Troubleshooting
 
-- **The advisory board, the interviews or the research run step by step instead of in parallel.** Parallel subagents and the built-in deep research need Claude Code. On other surfaces the skills run the steps themselves, and tell you so in one sentence.
+- **The advisory board, the interviews or the research run step by step instead of in parallel.** Claude Code offers parallel subagents and built-in deep research; in the Claude app it depends on the conversation. Where they are missing, the skills run the steps themselves, one after another, and tell you so in one sentence.
 - **Web research finds nothing.** Research uses Claude's `WebSearch` and `WebFetch` tools. Check that they are allowed in your Claude Code permissions.
 - **Update or reinstall the plugin.** Run `claude plugin marketplace update where-to-plai`, then `claude plugin update where-to-plai@where-to-plai`, and restart Claude Code. To reinstall, run `claude plugin uninstall where-to-plai@where-to-plai`, then install it again as shown under Installation.
 - **Report a problem** on the repository's [issue tracker](https://github.com/Where-2-Play/where-to-plai/issues). For security issues, follow `SECURITY.md` in the repository root instead.
 
 ## Status
 
-This is **version 1.2.0**. The `persona-*` agents (an optimist and a skeptic who debate an opportunity) and the `advisor-*` agents (four of the five advisory-board members; the fifth is the Score Examiner) are explicitly experimental "Framework plus": provocations, not verdicts. The thinker advisors are anonymous experts named by their function; none is presented as a real person.
+This is **version 1.2.1**. The `persona-*` agents (an optimist and a skeptic who debate an opportunity) and the `advisor-*` agents (four of the five advisory-board members; the fifth is the Score Examiner) are explicitly experimental "Framework plus": provocations, not verdicts. The thinker advisors are anonymous experts named by their function; none is presented as a real person.
 
 > **Not in this edition.** Two parts need scripts, which Anthropic's plugin directory doesn't accept from community plugins, so they are in the full edition, [Where-2-Play/where-to-plai-plus](https://github.com/Where-2-Play/where-to-plai-plus):
 > - **Worksheet view** — the filled worksheets as web pages in the look of the Where-to-Play web app.

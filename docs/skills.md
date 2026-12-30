@@ -97,7 +97,8 @@ places it in one of four zones: **Gold Mine / Moon Shot / Quick Win / Questionab
 obstacles · Time to revenues · External risks), scores each on the qualitative seven-step scale **Low → Mid →
 High → Super High** plus the half-steps between them (the zone midline sits at Mid–High), and marks **confidence per factor** (🔴 no evidence / 🟠 some / 🟢 significant).
 It is the strictest expression of the non-negotiable: it **never sets scores and never
-auto-aggregates.** It opens with the six factors' guiding questions, offers a coordinated research
+auto-aggregates.** If the market named is too broad to score, it offers two or three concrete
+application and customer pairs and waits for the team to choose. It then shows the six factors' guiding questions, offers a coordinated research
 pass (declinable), and compares each opportunity with those already scored. For each factor it brings
 evidence **with sources by default**, proposes a score with a one-line reason relative to the other
 opportunities, then **stops: the team sets the score, and — as a separate question — the confidence
@@ -128,7 +129,8 @@ reference).
 Sets strategic focus **without losing agility**: choose one **Primary** opportunity to pursue with
 full force, and hold **Backup** ("Plan B") and **Growth** options as **real options** — the right,
 not the obligation, to invest later. Output is the **Agile Focus Dartboard** (centre = Primary,
-middle ring = kept-open Backup/Growth, outer ring = storage). The skill structures the highest-stakes
+middle ring = kept-open Backup/Growth, outer ring = storage). It opens with a short orientation on the
+three linked decisions: the Primary, the Backup and Growth options, and how much to invest in each. The skill structures the highest-stakes
 convergent call — choosing the Primary from the Worksheet 2 map plus the judgement the map can't show
 (personal fit, stakeholder interests, resource constraints) — but **does not pick the Primary for the
 team** — nor any other call on the worksheet. It assesses **relatedness** on two axes (product *and*
@@ -163,7 +165,7 @@ colour** (the team sets both on Worksheet 2; the skill may propose a colour). So
 the findings by default. The skill picks one of **three tiers** by the factor — Tier 1 (the bundled
 `market-research` subagent, for a single focused question and as the fallback for Tier 2), Tier 2 (the
 built-in deep research of the surface, the default for Implementation
-obstacles, Time to revenues, External risks and any broad or open question), or Tier 3 (the WtP research run, carried out with subagents from the skill's run plan, factor-tuned for **Market volume** and
+obstacles, Time to revenues, External risks and any broad or open question), or Tier 3 (the Where-to-Play research run, carried out with subagents from the skill's run plan, factor-tuned for **Market volume** and
 **Economic viability**, checking every number through three lenses: source, recency, scope). Flags `--deep` (Tier 2) and
 `--wtp` (Tier 3) override the default when the team is explicit. Where subagents are missing it does the
 research itself and tells the team in one plain sentence, without tool names. See [run-plans.md](run-plans.md) for
@@ -189,7 +191,7 @@ deliberately skeptical, web-grounded synthetic personas. It exists to fight the 
 the economic **buyer from the user** and include a **skeptic, an incumbent-loyalist, and a laggard**,
 role-plays a **non-sycophantic** interview per persona, and synthesises a **draft score** (Low / Mid
 / High / Super High) with a proposed red/orange/green confidence colour (asked as a separate
-question), load-bearing assumptions, and a Mom-Test interview kit. By default it saves the full
+question), load-bearing assumptions, and an interview kit for real customers ("Mom Test" questions: what they did in the past, not whether they like the idea). By default it saves the full
 personas and interviews to `02_attractiveness-map/<opportunity>-customer-interviews.md`, labelled
 SYNTHETIC, and adds the draft under the factor's *Reasoning* — the Score and Confidence fields stay
 for the team. It *does* output a draft score — but it is **directional only, a prompt to prep real interviews, never a substitute for getting out of the
@@ -234,9 +236,11 @@ experts, not copies of people" framing) and `references/run-plan.md` (the board 
 
 The longitudinal "breathing" companion. It re-opens the worksheets when new information puts the
 current strategy in doubt — new customer interviews or market data, a confirmed or refuted assumption,
-low runway, a looming branding decision, or a periodic review cadence. It **scans the project for new
-inputs**, maps new evidence onto `assumptions.md` (moving Evidence × Importance positions and
-confidence colours), and flags the scores (WS2) and focus choices (WS3) the evidence calls into
+low runway, a looming branding decision, or a periodic review cadence. It needs the
+saved worksheets: without a `where-to-play/` workspace it stops and offers to set one up. Otherwise it
+**scans the project for new inputs**, records each piece of evidence in `assumptions.md`, dated and with
+its source, updates the Evidence × Importance positions, notes moves of the confidence colours as
+proposals for the team to confirm, and flags the scores (WS2) and focus choices (WS3) the evidence calls into
 question — presented as a **change-list** with old value, new evidence, and implication. Crucially it
 **never silently overwrites prior judgement**: it appends history and hands the actual re-scoring back
 to `attractiveness-map` and focus changes to `agile-focus`. It records the "breath" (dates the update,
