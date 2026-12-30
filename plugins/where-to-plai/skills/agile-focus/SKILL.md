@@ -8,15 +8,21 @@ argument-hint: "[optional: candidate primary opportunity]"
 
 Help the team set focus **without losing agility**: one **Primary** market opportunity pursued with full force, plus **Backup** ("Plan B") and **Growth** options held as **real options** — the right, but not the obligation, to invest later — shown on the **Agile Focus Dartboard**.
 
-**Open with a short orientation** for anyone new to the method — 2–4 plain sentences, e.g. *"This worksheet turns your Attractiveness Map into a focus strategy. You choose one Primary market to pursue now, then pick Backup and Growth options, check how related each is to the Primary, and decide how much to invest in each. The result is a dartboard: what you pursue now, what you keep open, and what goes into storage. I'll lay out the options and trade-offs; you make each call."* Skip or shorten it if the team just heard it (e.g. via the `where-to-play` guide) or clearly knows the method.
-
 ## The non-negotiable: every focus decision is the team's
 
 This skill **does not pick the Primary for the team.** "Focusing is about saying no" — that "no" belongs to the humans. Likewise every other call: each candidate's role (Backup / Growth / both), what to keep open, store or pursue in parallel, and — when no option can be Primary yet — what to learn next. For each: **present the options and trade-offs, propose if useful (one-line reason), ask, and wait.** Several proposals can go in one short list for the team to confirm or change. Write into `03_agile-focus.md` only what the team decided — never fill the worksheet yourself and hand it over as the result.
 
+## Step 0 — Orient the team
+
+Read the map first if you need to, but **start your first reply with 2–4 plain sentences on the whole worksheet**, above any table, map reading or candidate. The team is about to make three linked decisions, and someone new to the method can't weigh a Primary without knowing what comes after it. Name all three in plain words, and what the result looks like:
+
+> *"This worksheet turns your Attractiveness Map into a focus strategy. You choose one Primary market to pursue now, then pick Backup and Growth options to hold alongside it, and decide how much to invest in each: pursue now, keep open, or put in storage. The result is a dartboard that shows all of this at a glance. I'll lay out the options and trade-offs; you make each call."*
+
+A finished map doesn't mean the team knows this worksheet: it asks for different decisions. Leave the orientation out only if this conversation already gave it (e.g. via the `where-to-play` guide) or the team says it knows Worksheet 3.
+
 ## Step A — Choose the Primary
 
-Start from the Attractiveness Map and its Worksheet 2 evidence. Recognise the map pattern:
+After the orientation, start from the Attractiveness Map and its Worksheet 2 evidence. Recognise the map pattern:
 1. **One clearly superior** (a Gold Mine) → straightforward.
 2. **Diagonal trade-off** (Quick Wins ↔ Moon Shots) → depends on risk appetite; a quick win can be a stepping stone to a moon shot.
 3. **All closely located** → back to Worksheet 2: decide on individual factors (e.g. time to revenues) or reshapeability.

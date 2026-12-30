@@ -13,6 +13,11 @@ a shared language and a mirror, not an oracle.
 
 ## Getting started
 
+Want the worksheet view (the filled worksheets as web pages in the look of the Where-to-Play web
+app) and the bundled multi-agent workflows? They are in the **full edition**,
+[Where-2-Play/where-to-plai-plus](https://github.com/Where-2-Play/where-to-plai-plus), installed
+from its own marketplace.
+
 Install the plugin (see the [README](../plugins/where-to-plai/README.md)), then start the guide:
 
 ```
@@ -270,11 +275,11 @@ The `revisit` skill:
 A confirmed *or* refuted assumption is progress either way. "Not attractive anymore" is a valid,
 valuable update — learning it now, before more sweat, tears and money, is a win.
 
-## Worksheet view — temporarily removed
+## Worksheet view — in the full edition
 
-Anthropic's plugin directory currently doesn't accept the files the worksheet view needs (its Python
-renderer, templates, styles and fonts), so we took it out for now. It rendered the filled worksheets as
-web pages in the look of the Where-to-Play web app. We're working on bringing it back.
+The worksheet view renders the filled worksheets as web pages in the look of the Where-to-Play web app.
+It needs a Python script, which Anthropic's plugin directory doesn't accept from community plugins, so
+it is part of the full edition, [Where-2-Play/where-to-plai-plus](https://github.com/Where-2-Play/where-to-plai-plus).
 
 ## Team collaboration through shared git files
 

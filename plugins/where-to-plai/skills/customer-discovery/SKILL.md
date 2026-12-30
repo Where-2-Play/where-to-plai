@@ -16,7 +16,7 @@ The skill **does output a draft score** (Low / Mid / High / Super High) and a pr
 
 The interview round runs in three steps, and `references/run-plan.md` fixes the prompts and the shape of each answer. Read it in full before you start and keep its steps and wording as they are; the anti-sycophancy wording and the persona spread are what make the draft usable, so don't soften or shorten them.
 
-1. **Fill the inputs** (`opportunity`, and where known `application`, `customer`, `value_prop`) from the team's request and the worksheets.
+1. **Collect the inputs** (`opportunity`, and where known `application`, `customer`, `value_prop`) from the team's request and the worksheets.
 2. **Personas.** One subagent with web search derives 4–6 **diverse** personas — the **economic buyer separate from the user**, and a **skeptic, an incumbent-loyalist and a laggard**, not only the eager early adopter. Derive them per opportunity: there are no bundled customer-persona agents, and `persona-optimist` / `persona-skeptic` are idea/scoring-debate lenses, *not* customers.
 3. **Interviews.** One subagent **per persona**, all started in one turn, role-plays a realistic, **non-sycophantic** interview (real objections, status-quo inertia, "I already have a solution", budget reality). Each persona answers in its own context, so the interviews stay independent. Keep each interview's full text for saving.
 4. **Synthesis.** Yourself, write the **draft score**, an **honest, proposed red/orange/green confidence**, the **rationale**, the **key assumptions**, a **Mom-Test interview kit** of 5–8 questions and a **SYNTHETIC / directional-only** note.

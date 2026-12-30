@@ -14,9 +14,11 @@ New customer interviews or market data; a tested assumption confirmed or refuted
 
 ## What to do
 
+0. **Check for the workspace first.** Revisiting means comparing new evidence with what the team saved: the scores and their reasoning, the assumptions, the Breathing log. If there is no `where-to-play/` folder, don't analyse the news from the chat alone: an answer without the saved worksheets can't keep the old reasoning or record the change. Say so in one or two plain sentences and offer to set up the workspace with the `where-to-play` guide, entering what the team has told you as their starting point, dated today; in the Claude desktop app the team first connects its project folder. Then stop and wait.
+
 1. **Scan for new inputs.** Look across the user's project — the `where-to-play/` workspace and any notes, interview transcripts, research files, or data the team dropped in — and list what is new since the worksheets were last touched.
 
-2. **Map new evidence to assumptions.** In `where-to-play/assumptions.md`, note which assumptions each input confirms, refutes, or adds, and update its **Evidence × Importance** position. Propose how each confidence colour should move (🔴→🟠→🟢, or back); the team sets it, not you.
+2. **Map new evidence to assumptions.** In `where-to-play/assumptions.md`, note which assumptions each input confirms, refutes, or adds, and update its **Evidence × Importance** position. Propose how each confidence colour should move (🔴→🟠→🟢, or back); the team sets it, not you. **Writing the evidence down is not deciding:** add each new piece of evidence to the assumption it bears on, dated and with its source, and record a proposed move as a proposal ("proposed: refuted — team to confirm"). That way nothing the team learned is lost, while the colours, scores and the Primary stay theirs.
 
 3. **Flag what to revisit — don't overwrite.** List the factor scores (Worksheet 2) and focus choices (Worksheet 3) the evidence calls into question as a **change-list**: old value, new evidence, implication, and where the evidence points somewhere a **proposed direction per factor**, labelled as a proposal for the team. Stop at the factor level: raise the zone and the Primary as questions (*Does this move the opportunity to another zone? Do you want to look at your Primary again?*), never as your conclusion ("you probably stay a Moon Shot", "keep the Primary for now"). Keep the prior score and reasoning next to any proposed change.
 

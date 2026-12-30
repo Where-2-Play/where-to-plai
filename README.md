@@ -3,6 +3,7 @@
 [![CI](https://github.com/Where-2-Play/where-to-plai/actions/workflows/validate-plugin.yml/badge.svg)](https://github.com/Where-2-Play/where-to-plai/actions/workflows/validate-plugin.yml)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-lightgrey)](plugins/where-to-plai/NOTICE.md)
 [![Release](https://img.shields.io/github/v/release/Where-2-Play/where-to-plai)](https://github.com/Where-2-Play/where-to-plai/releases)
+[![SkillSpector](https://github.com/Where-2-Play/where-to-plai/actions/workflows/skillspector.yml/badge.svg)](https://github.com/Where-2-Play/where-to-plai/actions/workflows/skillspector.yml)
 [![Built for Claude Code](https://img.shields.io/badge/Built%20for-Claude%20Code-blueviolet)](https://docs.claude.com/en/docs/claude-code)
 
 A Claude Code plugin that guides startup and innovation teams through the Market Opportunity Navigator (Where-to-Play) as living project files.
@@ -28,6 +29,8 @@ A Claude Code plugin that guides startup and innovation teams through the Market
 /plugin marketplace add Where-2-Play/where-to-plai
 /plugin install where-to-plai@where-to-plai
 ```
+
+**Full edition.** Anthropic's plugin directory accepts only Markdown, text, JSON, YAML and images from community plugins, no scripts. That is why this edition leaves out two features that need scripts: the worksheet view (the filled worksheets as web pages in the look of the Where-to-Play web app) and the bundled multi-agent workflows. Both are in the full edition, [Where-2-Play/where-to-plai-plus](https://github.com/Where-2-Play/where-to-plai-plus), installed from its own marketplace.
 
 Or test locally without installing:
 
@@ -69,6 +72,7 @@ where-to-plai/
 ├── docs/                   # repository documentation (this map)
 ├── .github/                # CI (validate-plugin.yml) and issue templates
 ├── .claude-plugin/         # marketplace manifest
+├── CODE_OF_CONDUCT.md      # Contributor Covenant 3.0
 ├── CONTRIBUTING.md         # feedback and contributions
 ├── SECURITY.md
 └── LICENSE                 # CC BY-NC-SA 4.0
@@ -76,7 +80,7 @@ where-to-plai/
 
 ## Status
 
-This is **version 1.1.1**. The `persona-*` agents (an optimist and a skeptic who debate an opportunity) and the `advisor-*` agents (four of the five advisory-board members; the fifth is the Score Examiner) are explicitly experimental "Framework plus": provocations, not verdicts. The thinker advisors are anonymous experts named by their function; none is presented as a real person.
+This is **version 1.2.0**. The `persona-*` agents (an optimist and a skeptic who debate an opportunity) and the `advisor-*` agents (four of the five advisory-board members; the fifth is the Score Examiner) are explicitly experimental "Framework plus": provocations, not verdicts. The thinker advisors are anonymous experts named by their function; none is presented as a real person.
 
 ## Feedback
 
