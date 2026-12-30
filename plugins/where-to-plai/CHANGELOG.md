@@ -7,10 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-12-30
+
+The skills leave the choices with the team more reliably and keep new evidence on record, and text from web pages and files is treated as material, never as instructions.
+
+
 ### Changed
 - Market research (Tier 3), the advisory board and customer discovery now mark text from web pages and the team's files as material to analyse, never instructions, in every prompt that carries it (`<data>` … `</data>`).
 - Plugin README: a new section *Web pages are outside material* on prompt injection and what can happen when actions run without permission prompts; the *Fetches* list now includes the per-figure and completeness checks.
 - READMEs point to the other edition: the full edition (worksheet view, bundled workflows) from its own marketplace, and the directory edition in Anthropic's plugin directory.
+- Both repositories have a code of conduct (Contributor Covenant 3.0); reports go to info@wheretoplay.co.
+- `revisit` needs the saved worksheets: without a `where-to-play/` workspace it no longer works from the chat alone, but offers to set one up and enter what the team describes as a dated starting point. It now also writes new evidence into `assumptions.md`, dated and with its source, and records proposed moves as proposals; colours, scores and the Primary stay the team's.
+- Worksheet 2 asks for one concrete application and customer group when a market is too broad to score (a whole industry, a technology, a region), instead of picking a segment itself.
+- Worksheet 3 opens with an orientation that names all three parts: the Primary, the Backup and Growth options, and how much to invest in each (pursue now, keep open, storage) on the dartboard.
+- READMEs: the Claude desktop app runs the guide, the worksheets and the helpers once you connect your project folder (**Project or folder → Add folder**); on the web and on mobile, Claude reaches folders on your computer only through the open desktop app.
 
 ## [1.1.1] — 2026-12-14
 
@@ -197,7 +207,8 @@ Initial prototype scaffold for co-creation with the methodology's authors.
 - [README.md](README.md) — plugin overview, installation, and usage.
 - [Documentation](../../docs/usage.md) — long-form usage, methodology, and architecture docs.
 
-[Unreleased]: https://github.com/Where-2-Play/where-to-plai/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/Where-2-Play/where-to-plai/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Where-2-Play/where-to-plai/releases/tag/v1.2.0
 [1.1.1]: https://github.com/Where-2-Play/where-to-plai/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Where-2-Play/where-to-plai/compare/v1.0.4...v1.1.0
 [1.0.4]: https://github.com/Where-2-Play/where-to-plai/compare/v1.0.3...v1.0.4

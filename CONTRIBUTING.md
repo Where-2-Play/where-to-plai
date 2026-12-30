@@ -1,6 +1,6 @@
 # Feedback and contributions
 
-**Where to PlAI** is maintained by a small team on behalf of **Sharon Tal & Marc Gruber**, the authors of the Market Opportunity Navigator / Where-to-Play method.
+**Where to PlAI** is maintained by a small team on behalf of **Sharon Tal & Marc Gruber**, the authors of the Market Opportunity Navigator / Where-to-Play method. Everyone taking part in the project is asked to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Feedback and bug reports
 

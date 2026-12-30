@@ -87,6 +87,7 @@ Every tier returns findings with their sources, shown by default; the factor's c
 ## Requirements
 
 - **Claude Code** for the full experience (the `/where-to-plai:*` commands, subagents that run in parallel and the built-in deep research) — in the terminal, an IDE extension, the **Code** tab of the Claude desktop app or the browser at claude.ai/code.
+- The **Claude desktop app** also runs the guide, the worksheets and the helpers, once you connect your project folder (**Project or folder → Add folder**): Claude then reads and writes the workspace there. On the web and on mobile, Claude reaches folders on your computer only through the open desktop app.
 - The **skills and agents are portable** — they run on any Agent Skills surface. Where a surface has no subagents or no built-in deep research, the skills do the same steps themselves, one after another, and say so in one sentence.
 
 ## What the plugin runs, reads and writes
@@ -134,7 +135,7 @@ The research helpers read web pages that nobody controls, and a page can hide te
 
 ## Status
 
-This is **version 1.1.1**. The `persona-*` agents (an optimist and a skeptic who debate an opportunity) and the `advisor-*` agents (four of the five advisory-board members; the fifth is the Score Examiner) are explicitly experimental "Framework plus": provocations, not verdicts. The thinker advisors are anonymous experts named by their function; none is presented as a real person.
+This is **version 1.2.0**. The `persona-*` agents (an optimist and a skeptic who debate an opportunity) and the `advisor-*` agents (four of the five advisory-board members; the fifth is the Score Examiner) are explicitly experimental "Framework plus": provocations, not verdicts. The thinker advisors are anonymous experts named by their function; none is presented as a real person.
 
 > **Not in this edition.** Two parts need scripts, which Anthropic's plugin directory doesn't accept from community plugins, so they are in the full edition, [Where-2-Play/where-to-plai-plus](https://github.com/Where-2-Play/where-to-plai-plus):
 > - **Worksheet view** — the filled worksheets as web pages in the look of the Where-to-Play web app.
