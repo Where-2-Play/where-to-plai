@@ -27,6 +27,8 @@ jobs:
 
       - name: Set up uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false  # no Python dependencies to cache
 
       # Static analysis only (--no-llm): no API key, nothing leaves the runner.
       - name: Scan the plugin
