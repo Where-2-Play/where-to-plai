@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.2] — 2027-01-02
+
+A changelog cleanup; the plugin itself is unchanged.
+
+### Changed
+- Changelog of the directory edition: older entries describe former files and commands in plain words.
+
 ## [1.2.1] — 2026-12-31
 
 The documentation now matches what the plugin does since 1.2.0, and its map starts where a newcomer should.
@@ -39,7 +46,7 @@ The plugin no longer has Claude write and run workflows; the same steps now run 
 - Market research (Tier 3), the advisory board and customer discovery no longer ask Claude to write a workflow from a blueprint and run it. Each skill now carries the same steps, prompts and answer shapes as a **run plan** (`references/run-plan.md`, formerly `workflow-blueprint.md`), and Claude carries it out with subagents: the board members and the persona interviews still run in parallel, each in its own context. Digest, scoping and synthesis are now done by Claude in the session instead of by an agent of their own, and the answer shapes are asked for in the prompt instead of being enforced by the workflow.
 - These three functions now work the same way on every surface that has subagents, not only in Claude Code. Without subagents the skills go through the steps themselves and say so.
 - Market research (Tier 3): every figure gets its own three-lens check again (source, recency, scope; one subagent per lens and figure, up to 12 figures), as in the pre-built script. 1.1.0 had bundled this into three agents that each checked all figures at once.
-- Market research: the tier is now picked by the factor, no longer by whether the `Workflow` tool is present. Tier 2 uses the deep research the surface offers and falls back to the bundled `market-research` subagent where there is none.
+- Market research: the tier is now picked by the factor, no longer by whether the workflow tool is present. Tier 2 uses the deep research the surface offers and falls back to the bundled `market-research` subagent where there is none.
 - Docs, READMEs, `SECURITY.md` and the GitHub templates updated accordingly; `docs/workflows.md` is now `docs/run-plans.md`.
 
 ## [1.1.0] — 2026-11-10
@@ -48,12 +55,12 @@ Meets the plugin directory's file rules: workflows ship as Markdown blueprints, 
 
 ### Removed
 - **Worksheet view**, temporarily. Anthropic's plugin directory currently accepts from community plugins only Markdown, text, JSON, YAML and common image files, so its Python renderer, templates, styles and fonts (and the licenses of the bundled Jinja2, MarkupSafe, Bootstrap and Open Sans) are out. We are working on bringing it back.
-- **Pre-built workflow scripts** (`workflows/wf-*.js`): the directory accepts workflow scripts only from Verified organizations. Each workflow now ships as a Markdown blueprint (see Changed); we are working on bringing the scripts back.
+- **Pre-built workflow scripts**: the directory accepts workflow scripts only from Verified organizations. Each workflow now ships as a Markdown blueprint (see Changed); we are working on bringing the scripts back.
 
 ### Changed
 - Market research (Tier 3), the advisory board and customer discovery now ship their workflow as a Markdown **blueprint** (`references/workflow-blueprint.md` in each skill). In Claude Code, Claude writes the workflow from the blueprint and runs it; elsewhere the skills fall back to subagents as before. The market-research verification now uses three lens agents that each check all figures, instead of three agents per figure.
 - Skill and agent frontmatter written the way the directory reads it: `argument-hint` values and skill descriptions are in double quotes (trigger phrases inside a description now use single quotes), and `tools` is a comma-separated string.
-- CI: a new check enforces the directory's file rules (file types, no `#!`, plain-text and correctly quoted frontmatter); the render test and the workflow-script syntax check are gone.
+- CI: a new check enforces the directory's file rules (file types, plain-text and correctly quoted frontmatter); the render test and the workflow-script syntax check are gone.
 - `plugin.json` now sets `icon`, so the directory listing shows the Where to Play logo (the file was in the plugin since 1.0.0 but nothing pointed to it).
 - Docs, READMEs, `NOTICE.md`, `PRIVACY.md`, `SECURITY.md` and the GitHub templates updated accordingly.
 
@@ -69,7 +76,7 @@ README correction.
 Repository checks only; the plugin itself is unchanged.
 
 ### Changed
-- CI: three more checks — Anthropic's directory validation (`claude plugin validate --profile directory --strict`), a render test of the worksheet view under Python 3.9 and 3.13, and a version-consistency check that also runs on release tags.
+- CI: three more checks — Anthropic's directory validation, a render test of the worksheet view under Python 3.9 and 3.13, and a version-consistency check that also runs on release tags.
 
 ## [1.0.2] — 2026-11-02
 
@@ -149,7 +156,7 @@ Addresses the feedback from the authors' end-to-end test run of v0.1.2. Zone bou
 
 - Worksheet 1: a market opportunity is one application × one customer segment (or sub-segment). Re-linking works from the abilities as a whole into an application → segment → sub-segment tree; screening runs per application × (sub-)segment and gives a recommendation, and the team sets each leaf's status (on the set / screened out / parked). Patents are noted as protection, not listed as abilities. `opportunity-discovery` returns the same tree.
 - Worksheet 2: guiding questions come first; each opportunity is compared with those already scored; the score and the confidence colour are proposed and asked as two separate questions; uncertainty goes in the colour, not a default "Mid"; sources are shown by default.
-- Research: an evidence colour per claim, while the factor-level confidence colour stays the team's call; on surfaces without `Workflow`, a plain-language note on the fallback.
+- Research: an evidence colour per claim, while the factor-level confidence colour stays the team's call; on surfaces without the workflow tool, a plain-language note on the fallback.
 - Synthetic-persona output is always named as a directional assumption to validate with real people, never as research.
 - Worksheet 3: every role, keep-open, storage and parallel call is proposed and then decided by the team; every kept-open option is tagged Backup, Growth or both; the Primary is *pursue now* by default and not repeated among the candidates.
 - Helpers (research, simulated interviews, the evidence check, debates, the advisory board) are offered in one plain sentence and run only on a yes.
@@ -182,16 +189,16 @@ Post-smoke-test hardening and the "breathing" longitudinal loop.
 
 ### Added
 
-- Capability-aware market-research engine selection — three tiers (bundled subagent fallback, built-in `deep-research`, bundled `wf-market-research`) chosen by whether the Claude Code `Workflow` tool is present.
-- `customer-discovery` skill and `wf-customer-discovery` workflow — synthetic, skeptical customer interviews that draft a "Compelling reason to buy" (Factor 1) score. Directional only.
+- Capability-aware market-research engine selection — three tiers (bundled subagent fallback, built-in `deep-research`, bundled market-research workflow) chosen by whether Claude Code's workflow tool is present.
+- `customer-discovery` skill and workflow — synthetic, skeptical customer interviews that draft a "Compelling reason to buy" (Factor 1) score. Directional only.
 - Opt-in coordinated research pass per opportunity in `attractiveness-map`.
 - `revisit` — the longitudinal loop that re-opens the worksheets as new evidence arrives, so the navigator "breathes" instead of being filled once.
 - Captured Sharon & Marc's teaching spirit as shared guidance for the skills' tone.
 
 ### Changed
 
-- Replaced the `worksheet-view` HTML template with a deterministic Python renderer (`skills/worksheet-view/renderer/render.py`).
-- Renamed the bundled workflows with a `wf-` prefix so they no longer shadow the skills of the same name.
+- Replaced the `worksheet-view` HTML template with a deterministic renderer.
+- Renamed the bundled workflows with a prefix so they no longer shadow the skills of the same name.
 
 ### Fixed
 
@@ -216,7 +223,8 @@ Initial prototype scaffold for co-creation with the methodology's authors.
 - [README.md](README.md) — plugin overview, installation, and usage.
 - [Documentation](../../docs/usage.md) — long-form usage, methodology, and architecture docs.
 
-[Unreleased]: https://github.com/Where-2-Play/where-to-plai/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/Where-2-Play/where-to-plai/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/Where-2-Play/where-to-plai/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/Where-2-Play/where-to-plai/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/Where-2-Play/where-to-plai/releases/tag/v1.2.0
 [1.1.1]: https://github.com/Where-2-Play/where-to-plai/compare/v1.1.0...v1.1.1
